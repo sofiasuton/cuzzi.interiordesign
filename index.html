@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuzzi Interior Design · Sofía Cuzzilla</title>
+<meta name="description" content="Portfolio de Sofía Cuzzilla, diseñadora de interiores en Palermo, Buenos Aires. Diseño retail, stands, gastronomía y vivienda: visualización 3D, planimetría y mobiliario a medida.">
+<meta name="theme-color" content="#f5f2ed">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cuzzi Interior Design · Sofía Cuzzilla">
+<meta property="og:description" content="Diseño de interiores para locales comerciales, stands y viviendas.">
+<meta property="og:image" content="https://sofiasuton.github.io/cuzzi.interiordesign/img/og.jpg">
+<meta property="og:url" content="https://sofiasuton.github.io/cuzzi.interiordesign/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="artifact-thumbnail" href="img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/home.jpg">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE: estudio de interiorismo editorial, sereno y cálido, como las referencias de Sofi.
+   IDEA: revista de arquitectura: portada a sangre con titular encima, fichas de proyecto.
+   PICTURE: la foto horizontal de la home a pantalla completa; obra y renders en tarjetas.
+   COLOUR and TYPE: crema + tinta cálida + oliva; Cormorant Garamond en títulos, Jost en texto y etiquetas.
+   LAYOUT: portada, proyectos (destacado + tres), sobre mí, servicios, proceso, contacto con formulario. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f2ed,#1b1a18);--paper:light-dark(#ebe6de,#242320);--ink:light-dark(#2b2925,#ece7df);
+--soft:light-dark(#736e66,#a7a199);--line:light-dark(#d6d0c6,#3b3934);--olive:light-dark(#5f5e43,#aeac85);--onolive:light-dark(#f5f2ed,#1b1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.65 Jost,"Futura","Century Gothic",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(60px,8vw,124px) 0}
+.label{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.label::after{content:"";width:34px;height:1px;background:currentColor;flex:none}
+.arrow{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:12px 0;border-bottom:1px solid currentColor;background:none;border-top:0;border-left:0;border-right:0;color:inherit;cursor:pointer}
+.arrow::after{content:"⟶";letter-spacing:0;font-size:16px;transition:transform .3s}
+.arrow:hover::after{transform:translateX(5px)}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:absolute;left:-999px;top:8px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 14px}
+.skip:focus{left:8px}
+.top{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+.top.solid{background:color-mix(in srgb,var(--bg) 94%,transparent);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.brand b{font-weight:400;font-size:15px;letter-spacing:.42em;line-height:1.1}
+.brand small{display:block;font-size:9px;letter-spacing:.5em;opacity:.8}
+.top nav{display:flex;gap:clamp(14px,3vw,38px);flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:10px 0;opacity:.85;border-bottom:1px solid transparent}
+.top nav a:hover,.top nav a.on{opacity:1;border-bottom-color:currentColor}
+@media(max-width:620px){.top .wrap{justify-content:center;padding-block:8px;min-height:0;gap:4px}.top nav{justify-content:center;gap:14px}.top nav a{font-size:11px;letter-spacing:.14em}}
+</style>
+<a class="skip" href="#proyectos">Ir a los proyectos</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Cuzzi Interior Design, inicio">
+      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="2" width="96" height="96" stroke-width="3"/><path d="M98 22H63a37.5 37.5 0 0 0 0 75h35" stroke-width="9"/><path d="M33 2a34 34 0 0 1 31 20M2 75h23" stroke-width="3"/></svg>
+      <span><b>CUZZI</b><small>INTERIOR DESIGN</small></span>
+    </a>
+    <nav aria-label="Secciones" id="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;min-height:min(94vh,900px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2;animation:slow 16s ease-out both}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(24,21,17,.64) 0%,rgba(24,21,17,.34) 42%,rgba(24,21,17,0) 70%),linear-gradient(0deg,rgba(24,21,17,.55) 0%,rgba(24,21,17,0) 45%),linear-gradient(180deg,rgba(24,21,17,.45) 0%,rgba(24,21,17,0) 22%)}
+@keyframes slow{from{transform:scale(1.07)}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.hero .wrap{width:100%;padding-top:140px;padding-bottom:clamp(48px,8vh,96px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hero .copy>*{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .copy>*:nth-child(2){animation-delay:.12s}.hero .copy>*:nth-child(3){animation-delay:.24s}.hero .copy>*:nth-child(4){animation-delay:.36s}
+.hero p.label{color:#fff;margin-bottom:22px}
+.hero h1{font-size:clamp(46px,7.4vw,104px);max-width:11ch;line-height:.98;margin-bottom:24px}
+.hero h1 em{color:#e9e2c9}
+.hero p.sub{max-width:40ch;margin:0 0 30px;font-size:clamp(16px,1.4vw,18px);opacity:.92}
+.hero .arrow{color:#fff}
+.hero .where{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;opacity:.85;writing-mode:vertical-rl;transform:rotate(180deg)}
+@media(max-width:620px){.hero .where{display:none}.hero p.label::after{display:none}}
+</style>
+<section class="hero" id="inicio">
+  <img src="img/home.jpg" alt="Living con dos sillones en gris topo, mesas ratonas negras, piso de roble claro y muro de listones de madera con biblioteca" fetchpriority="high">
+  <div class="wrap">
+    <div class="copy">
+      <p class="label">Sofía Cuzzilla · Diseñadora de interiores</p>
+      <h1>Espacios con vida en cada <em>detalle.</em></h1>
+      <p class="sub">Diseño de interiores para locales comerciales, stands y viviendas: del concepto y la visualización 3D a la planimetría y el mobiliario a medida.</p>
+      <a class="arrow" href="#proyectos">Ver proyectos</a>
+    </div>
+    <span class="where">Palermo · Buenos Aires</span>
+  </div>
+</section>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(26px,3.5vw,44px)}
+.head .label{margin:0}
+.head span{font-size:13px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.5vw,52px) clamp(16px,2.2vw,28px)}
+.card{all:unset;display:block;cursor:pointer;text-align:left}
+.card.big{grid-column:1/-1}
+.card .ph{overflow:hidden;background:var(--paper);position:relative}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.card.big img{aspect-ratio:21/9;object-position:50% 45%}
+.card:hover img{transform:scale(1.04)}
+.card .badge{position:absolute;left:14px;top:14px;background:var(--bg);color:var(--ink);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:7px 11px}
+.card .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:end;padding:16px 2px 0}
+.card h3{font-size:clamp(24px,2.3vw,30px)}
+.card.big h3{font-size:clamp(30px,3.4vw,44px)}
+.card .where{grid-column:1;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.card .go{grid-column:2;grid-row:1/3;font-size:18px;color:var(--olive);transition:transform .3s}
+.card:hover .go{transform:translateX(5px)}
+.card .tag{display:block;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);margin-bottom:4px}
+.card:focus-visible{outline:2px solid var(--olive);outline-offset:6px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.big img{aspect-ratio:16/10}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.card.big img{aspect-ratio:4/3}}
+</style>
+<section class="band" id="proyectos">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="label">Proyectos destacados</p>
+      <span>Tocá un proyecto para ver la ficha completa</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--paper)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
+.about figure{margin:0;position:relative}
+.about figure img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}
+.about figure::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--olive);opacity:.45;z-index:-1}
+.about figure{z-index:0}
+.about h2{font-size:clamp(36px,4.4vw,56px);margin-bottom:24px}
+.about .bio p{margin:0 0 14px;max-width:58ch}
+.tools{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.tools b{font-weight:500;color:var(--ink);margin-right:8px}
+@media(max-width:780px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about figure{max-width:360px}}
+</style>
+<section class="band about" id="sobre-mi">
+  <div class="wrap">
+    <figure class="rv"><img src="img/sofia.jpg" alt="Retrato de Sofía Cuzzilla" loading="lazy" width="960" height="1280"></figure>
+    <div class="rv">
+      <p class="label">Sobre mí</p>
+      <h2>Cada proyecto refleja a quienes lo <em>habitan.</em></h2>
+      <div class="bio">
+        <p>Soy diseñadora de interiores recibida en la Universidad de Palermo y me apasiona el diseño desde muy chica. Me encanta el proceso creativo: imaginar cómo un ambiente puede cambiar hasta darle vida con cada detalle.</p>
+        <p>Soy curiosa, entusiasta y abierta a nuevas ideas. Disfruto trabajar en equipo y escuchar distintos puntos de vista, porque creo que las mejores soluciones nacen de la colaboración.</p>
+        <p>Soy detallista y dedicada: busco que cada proyecto refleje no solo mi estilo, sino también la esencia de quienes lo habitan.</p>
+      </div>
+      <p class="tools"><b>Herramientas</b> SketchUp · AutoCAD · Twinmotion · Paquete Adobe · Paquete Office · Canva</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,44px)}
+.svc svg{width:40px;height:40px;color:var(--ink);margin-bottom:18px}
+.svc h3,.steps h3{font-family:Jost,sans-serif;font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--olive);margin-bottom:10px;line-height:1.4}
+.svc p,.steps p{margin:0;font-size:15.5px}
+.how{margin-top:clamp(56px,7vw,100px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(28px,5vw,72px)}
+.how h2{font-size:clamp(34px,3.8vw,50px)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,48px)}
+.steps li{border-top:1px solid var(--line);padding:20px 0 26px;position:relative}
+.steps li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--olive)}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.svc,.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="servicios">
+  <div class="wrap">
+    <p class="label rv">Servicios</p>
+    <div class="svc">
+      <div class="rv">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 35V15h30v20M3 15l4-8h26l4 8M12 35V24h8v11M24 24h6v6h-6z"/></svg>
+        <h3>Diseño retail</h3>
+        <p>Locales y stands donde el producto es protagonista y la marca se vive en el espacio.</p>
+      </div>
+      <div class="rv">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20 4l14 8v16l-14 8-14-8V12z"/><path d="M6 12l14 8 14-8M20 20v16"/></svg>
+        <h3>Visualización 3D</h3>
+        <p>Renders realistas para ver el espacio terminado antes de construirlo.</p>
+      </div>
+      <div class="rv">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="4" y="4" width="32" height="32"/><path d="M4 20h14V4M18 20v16M18 28h18M26 20h10"/></svg>
+        <h3>Planimetría</h3>
+        <p>Planos técnicos claros para que la obra se ejecute como se diseñó.</p>
+      </div>
+      <div class="rv">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 20h28v8H6zM9 28v8M31 28v8M9 20V8h22v12M9 14h22"/></svg>
+        <h3>Equipamiento y mobiliario</h3>
+        <p>Muebles y exhibidores a medida, pensados para cada uso y cada espacio.</p>
+      </div>
+    </div>
+    <div class="how">
+      <div class="rv"><p class="label">Cómo trabajo</p><h2>Del primer encuentro al último <em>detalle.</em></h2></div>
+      <ol class="steps">
+        <li class="rv"><h3>Escucha</h3><p>Conozco el espacio, la marca y a las personas que lo van a usar.</p></li>
+        <li class="rv"><h3>Concepto</h3><p>Defino la idea, la paleta y los materiales que le dan identidad.</p></li>
+        <li class="rv"><h3>Visualización 3D</h3><p>Renders para recorrer y ajustar el proyecto antes de construir.</p></li>
+        <li class="rv"><h3>Planos y equipamiento</h3><p>Documentación técnica y diseño del mobiliario a medida.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--paper);border-top:1px solid var(--line)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(28px,4.5vw,64px);align-items:start}
+.contact h2{font-size:clamp(38px,4.6vw,58px)}
+.contact h2+p{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--ink);max-width:28ch;color:var(--soft)}
+form{display:grid;gap:18px}
+.f label{display:block;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
+.f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 0 10px;border-radius:0;min-height:44px}
+.f select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 0 center/6px 6px no-repeat;cursor:pointer}
+.f select option{background:var(--bg);color:var(--ink)}
+.f textarea{resize:vertical;min-height:96px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-bottom-color:var(--olive);box-shadow:0 1px 0 var(--olive)}
+.send{justify-self:start;display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:0 26px;background:var(--olive);color:var(--onolive);border:0;font:500 12px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:filter .25s}
+.send:hover{filter:brightness(1.12)}
+.note{font-size:13px;color:var(--soft);margin:0}
+.side .lockup{display:block;width:min(100%,200px);height:auto;color:var(--ink);overflow:visible;margin-bottom:26px}
+.lockup text{font-family:Jost,"Futura","Century Gothic",sans-serif;fill:currentColor}
+.lockup .sm{fill:var(--soft)}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{border-top:1px solid var(--line)}
+.clist a{display:block;padding:11px 0;text-decoration:none;font-size:15.5px;overflow-wrap:anywhere}
+.clist small{display:block;font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.clist a:hover{color:var(--olive)}
+@media(max-width:980px){.contact .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.contact .wrap>div:first-child{grid-column:1/-1}}
+@media(max-width:640px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--olive);color:var(--onolive);font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:18px}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+</style>
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Hablemos de tu <em>espacio.</em></h2>
+      <p>Contame sobre tu proyecto y te respondo a la brevedad.</p>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <div class="f"><label for="fn">Nombre</label><input id="fn" name="nombre" autocomplete="name" required></div>
+      <div class="f"><label for="ft">Tipo de proyecto</label>
+        <select id="ft" name="tipo"><option>Local comercial</option><option>Stand</option><option>Gastronomía</option><option>Vivienda</option><option>Otro</option></select></div>
+      <div class="f"><label for="fm">Contame sobre tu proyecto</label><textarea id="fm" name="mensaje" required></textarea></div>
+      <button class="send" type="submit">Enviar consulta <span aria-hidden="true">⟶</span></button>
+      <p class="note" id="note" aria-live="polite">Se abre tu mail con la consulta lista para enviar a info@cuzzidesign.com.</p>
+    </form>
+    <div class="side rv">
+      <svg class="lockup" viewBox="0 0 152 100" role="img" aria-label="Cuzzi Interior Design">
+        <g fill="none" stroke="currentColor"><rect x=".7" y=".7" width="98.6" height="98.6" stroke-width="1.4"/><path d="M99.3 22H63a37.5 37.5 0 0 0 0 75h36.3" stroke-width="7"/><path d="M33 .7a34 34 0 0 1 31 21.3M.7 75H25" stroke-width="1.4"/></g>
+        <text transform="translate(130 99.3) rotate(-90)" font-size="31" font-weight="300" textLength="98.6" lengthAdjust="spacing">CUZZI</text>
+        <text class="sm" transform="translate(150 99.3) rotate(-90)" font-size="7" font-weight="400" textLength="98.6" lengthAdjust="spacing">INTERIOR DESIGN</text>
+      </svg>
+      <ul class="clist">
+        <li><a href="tel:+5491136009869"><small>Teléfono</small>11 3600-9869</a></li>
+        <li><a href="mailto:info@cuzzidesign.com"><small>Email</small>info@cuzzidesign.com</a></li>
+        <li><a href="https://www.instagram.com/portfolio.cuzzi/"><small>Instagram</small>@portfolio.cuzzi</a></li>
+        <li><a href="https://www.cuzzidesign.com.ar"><small>Web</small>cuzzidesign.com.ar</a></li>
+        <li><span style="display:block;padding:11px 0;font-size:15.5px"><small style="display:block;font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)">Estudio</small>Palermo, CABA</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Cuzzi Interior Design · Sofía Cuzzilla</span><nav aria-label="Pie"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="https://www.instagram.com/portfolio.cuzzi/">Instagram</a></nav></div></footer>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(20,18,15,.55);display:none;justify-content:flex-end}
+.sheet.on{display:flex}
+.panel{background:var(--bg);width:min(1000px,100%);height:100%;overflow-y:auto;padding:clamp(22px,4vw,56px);animation:in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{transform:translateX(40px);opacity:0}}
+.ptop{position:sticky;top:calc(-1*clamp(22px,4vw,56px));margin:calc(-1*clamp(22px,4vw,56px)) calc(-1*clamp(22px,4vw,56px)) 24px;padding:14px clamp(22px,4vw,56px);background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);z-index:2}
+.ptop .count{font-size:12px;font-weight:500;letter-spacing:.18em;color:var(--soft)}
+.ptop .btns{display:flex;gap:8px}
+.ptop button{width:46px;height:46px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:300 20px/1 Jost,sans-serif;cursor:pointer}
+.ptop button:hover{background:var(--ink);color:var(--bg)}
+.panel h2{font-size:clamp(38px,4.8vw,62px);margin:4px 0 8px}
+.panel .where{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin:0 0 26px}
+.panel .txt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-bottom:32px}
+.panel .txt p{margin:0 0 12px}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.panel li b{display:block;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pics figure{margin:0;cursor:zoom-in}
+.pics figure:first-child{grid-column:1/-1}
+.pics img{width:100%;height:auto}
+.pics figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.pnext{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+@media(max-width:700px){.panel .txt,.pics{grid-template-columns:minmax(0,1fr)}}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(18,16,14,.94);display:none;align-items:center;justify-content:center;padding:clamp(12px,4vw,48px)}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb button{position:absolute;top:12px;right:12px;width:48px;height:48px;border:1px solid #ece7df;background:none;color:#ece7df;font:300 26px/1 Jost,sans-serif;cursor:pointer}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+  <div class="panel" id="panel"></div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button type="button" id="lbx" aria-label="Cerrar">×</button>
+  <img id="lbi" alt="">
+</div>
+
+<script>
+{
+  const P=[
+    {id:'techiq',tag:'Retail · Obra realizada',title:'TechIQ',where:'Local de accesorios para celulares',cover:'img/techiq-fundas',w:1280,
+     alt:'Muro de exhibidores de roble con fondo grafito e iluminación LED en el local TechIQ',
+     text:['Diseño integral de un local de accesorios para celulares, tablets, relojes y auriculares. Cada detalle está pensado para que el producto sea el protagonista.','Equipamiento a medida, iluminación integrada y una circulación clara entre exhibidores y mostradores.'],
+     list:[['Mobiliario','Exhibidores y muebles a medida en enchapado roble claro'],['Iluminación','Nichos con fondo gris grafito y LED lineal en los laterales'],['Mostradores','Vitrinas con tapa de vidrio y cajonera de guardado'],['Exhibición','Panelería ranurada con señalética por categoría y listones verticales'],['Comunidad','Espejo orgánico “Subí tu foto” para las redes de la marca']],
+     pics:[['img/techiq-fundas','Muro de fundas y mostrador vitrina'],['img/techiq-mostrador','Mostrador y revestimiento de listones'],['img/techiq-tablets','Rincón tablets'],['img/techiq-espejo','Panelería y espejo “Subí tu foto”']]},
+    {id:'stand-barbie',tag:'Stand comercial',title:'Stand Barbie',where:'Centro Costa Salguero, CABA',cover:'img/stand-barbie',w:1920,
+     alt:'Render del stand comercial rosa con dos pabellones, auto y espejo de agua',
+     text:['Stand de exhibición para la marca Barbie en el Centro Costa Salguero, inspirado en la temática de la película.','El diseño parte del isotipo de la marca.'],
+     list:[['Estructura','Durlock y acrílico en tonos rosados'],['Mobiliario','Colección Pedestal de Eero Saarinen y piezas personalizadas'],['Entrega','Visualización 3D']],
+     pics:[['img/stand-barbie','Vista general del stand']]},
+    {id:'casa-de-campo',tag:'Vivienda',title:'Casa de campo',where:'Salto Grande, Concordia',cover:'img/casa-de-campo',w:1920,
+     alt:'Render del living de la casa de campo con sillón gris modular y comedor de madera',
+     text:['Una casa en Concordia, Salto Grande: un lugar donde crecer, con el equilibrio justo entre la vida moderna y la sensación de despertar en medio de un paraíso.','Los materiales nobles aportan calidez y generan un espacio acogedor.'],
+     list:[['Ubicación','Concordia, Entre Ríos'],['Entrega','Visualización 3D']],
+     pics:[['img/casa-de-campo','Living y comedor']]},
+    {id:'tostado-cafe-club',tag:'Gastronomía',title:'Tostado Café Club',where:'Local gastronómico',cover:'img/tostado-cafe',w:1920,
+     alt:'Render de la terraza del café con deck de madera y sillas de fibra natural',
+     text:['Diseño para un restaurante de la marca Tostado Café Club basado en el concepto de continuidad: texturas y formas orgánicas que respetan la paleta característica del local.','Las texturas monocromáticas aportan sutileza y sofisticación.'],
+     list:[['Concepto','Continuidad, formas orgánicas'],['Entrega','Visualización 3D']],
+     pics:[['img/tostado-cafe','Terraza']]}
+  ];
+  const big={'img/techiq-fundas':1280,'img/techiq-mostrador':1280,'img/techiq-tablets':960,'img/techiq-espejo':960};
+  const src=(b,sizes)=>{const w=big[b]||1920,s=(b.includes('tablets')||b.includes('espejo'))?600:900;return `src="${b}-sm.jpg" srcset="${b}-sm.jpg ${s}w, ${b}.jpg ${w}w" sizes="${sizes}"`};
+
+  const grid=document.getElementById('grid'),sheet=document.getElementById('sheet'),panel=document.getElementById('panel');
+  grid.innerHTML=P.map((p,i)=>`<button class="card rv${i===0?' big':''}" type="button" data-i="${i}" aria-label="Ver ficha de ${p.title}">
+    <div class="ph"><img ${src(p.cover,i===0?'(max-width:1240px) 92vw, 1140px':'(max-width:560px) 92vw, (max-width:860px) 46vw, 380px')} alt="${p.alt}" loading="lazy">${i===0?'<span class="badge">Obra realizada</span>':''}</div>
+    <div class="cap"><div><span class="tag">${p.tag.replace(' · Obra realizada','')}</span><h3>${p.title}</h3></div><span class="where">${p.where}</span><span class="go" aria-hidden="true">⟶</span></div></button>`).join('');
+
+  let cur=-1,lastCard=null;
+  const render=i=>{
+    const p=P[i],n=P[(i+1)%P.length];
+    panel.innerHTML=`<div class="ptop"><span class="count">${String(i+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')}</span><div class="btns">
+      <button type="button" data-go="-1" aria-label="Proyecto anterior">←</button><button type="button" data-go="1" aria-label="Proyecto siguiente">→</button><button type="button" id="shx" aria-label="Cerrar ficha">×</button></div></div>
+      <p class="label">${p.tag}</p><h2 id="sh-t">${p.title}</h2><p class="where">${p.where}</p>
+      <div class="txt"><div>${p.text.map(t=>`<p>${t}</p>`).join('')}</div><ul>${p.list.map(([k,v])=>`<li><b>${k}</b>${v}</li>`).join('')}</ul></div>
+      <div class="pics">${p.pics.map(([s,c],k)=>`<figure><img ${src(s,k===0?'(max-width:1000px) 92vw, 890px':'(max-width:700px) 92vw, 440px')} alt="${c}" data-zoom data-full="${s}.jpg" tabindex="0" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>
+      <div class="pnext"><button class="arrow" type="button" data-go="1">Siguiente proyecto: ${n.title}</button></div>`;
+    panel.scrollTop=0;
+  };
+  const openSheet=i=>{
+    cur=(i+P.length)%P.length;render(cur);
+    if(!sheet.classList.contains('on')){sheet.classList.add('on');document.body.style.overflow='hidden'}
+    try{history.replaceState(null,'','#'+P[cur].id)}catch(e){}
+    document.getElementById('shx').focus();
+  };
+  const closeSheet=()=>{sheet.classList.remove('on');document.body.style.overflow='';cur=-1;
+    try{history.replaceState(null,'','#proyectos')}catch(e){}
+    if(lastCard)lastCard.focus()};
+  grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c){lastCard=c;openSheet(+c.dataset.i)}});
+  sheet.addEventListener('click',e=>{
+    if(e.target===sheet||e.target.id==='shx')return closeSheet();
+    const g=e.target.closest('[data-go]');if(g)return openSheet(cur+(+g.dataset.go));
+    const im=e.target.closest('img[data-zoom]');if(im)openLb(im);
+  });
+  panel.addEventListener('keydown',e=>{const im=e.target.closest&&e.target.closest('img[data-zoom]');if(im&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLb(im)}});
+
+  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbx=document.getElementById('lbx');
+  let lastImg=null;
+  const openLb=img=>{lastImg=img;lbi.src=img.dataset.full||img.src;lbi.alt=img.alt;lb.classList.add('on');lbx.focus()};
+  const closeLb=()=>{lb.classList.remove('on');if(lastImg)lastImg.focus()};
+  lbx.addEventListener('click',closeLb);
+  lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+
+  const trap=(box,e)=>{const f=[...box.querySelectorAll('button,[tabindex="0"],a[href]')].filter(x=>x.offsetParent!==null);if(!f.length)return;
+    const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
+  document.addEventListener('keydown',e=>{
+    const lbOn=lb.classList.contains('on'),shOn=sheet.classList.contains('on');
+    if(e.key==='Escape'){if(lbOn)closeLb();else if(shOn)closeSheet();return}
+    if(e.key==='Tab'){if(lbOn){e.preventDefault();lbx.focus()}else if(shOn)trap(panel,e);return}
+    if(shOn&&!lbOn&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){openSheet(cur+(e.key==='ArrowRight'?1:-1))}
+  });
+
+  const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1)),i=P.findIndex(p=>p.id===h);if(i>=0){lastCard=grid.children[i];openSheet(i)}};
+  addEventListener('hashchange',fromHash);fromHash();
+
+  const form=document.getElementById('form'),note=document.getElementById('note');
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=form.nombre.value.trim(),m=form.mensaje.value.trim(),t=form.tipo.value;
+    if(!n||!m){note.textContent='Completá tu nombre y contame un poco sobre el proyecto.';(n?form.mensaje:form.nombre).focus();return}
+    const body=`Hola Sofía, soy ${n}.\n\nTipo de proyecto: ${t}\n\n${m}`;
+    location.href=`mailto:info@cuzzidesign.com?subject=${encodeURIComponent('Consulta: '+t)}&body=${encodeURIComponent(body)}`;
+    note.textContent='Listo: se abrió tu mail con la consulta. Si no se abrió, escribí a info@cuzzidesign.com.';
+  });
+
+  const top=document.getElementById('top'),links=[...document.querySelectorAll('#nav a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const onScroll=()=>{
+    top.classList.toggle('solid',scrollY>window.innerHeight*0.6);
+    let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<window.innerHeight*0.4)k=i});
+    links.forEach((a,i)=>a.classList.toggle('on',i===k&&scrollY>40));
+  };
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  const rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(el=>io.observe(el));
+  }else rv.forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
