@@ -63,7 +63,15 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 .top nav{display:flex;gap:clamp(14px,3vw,38px);flex-wrap:wrap}
 .top nav a{text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:10px 0;opacity:.85;border-bottom:1px solid transparent}
 .top nav a:hover,.top nav a.on{opacity:1;border-bottom-color:currentColor}
-@media(max-width:620px){.top .wrap{justify-content:center;padding-block:8px;min-height:0;gap:4px}.top nav{justify-content:center;gap:14px}.top nav a{font-size:11px;letter-spacing:.14em}}
+.menu{display:none;width:46px;height:46px;border:0;background:none;color:inherit;cursor:pointer;padding:0;place-items:center}
+.menu i{display:block;width:24px;height:1.5px;background:currentColor;position:relative;transition:background .2s}
+.menu i::before,.menu i::after{content:"";position:absolute;left:0;width:24px;height:1.5px;background:currentColor;transition:transform .3s}
+.menu i::before{top:-7px}.menu i::after{top:7px}
+.top.open .menu i{background:transparent}.top.open .menu i::before{transform:translateY(7px) rotate(45deg)}.top.open .menu i::after{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){.top .wrap{min-height:64px;flex-wrap:nowrap}.menu{display:grid}
+.top nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);color:var(--ink);padding:6px max(5vw,16px) 18px;box-shadow:0 12px 24px rgba(0,0,0,.12);display:none}
+.top.open{background:var(--bg);color:var(--ink)}.top.open nav{display:flex}
+.top nav a{padding:15px 0;border-bottom:1px solid var(--line);font-size:13px;opacity:1}.top nav a:last-child{border-bottom:0}}
 </style>
 <a class="skip" href="#proyectos">Ir a los proyectos</a>
 <header class="top" id="top">
@@ -72,10 +80,12 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="2" width="96" height="96" stroke-width="3"/><path d="M98 22H63a37.5 37.5 0 0 0 0 75h35" stroke-width="9"/><path d="M33 2a34 34 0 0 1 31 20M2 75h23" stroke-width="3"/></svg>
       <span><b>CUZZI</b><small>INTERIOR DESIGN</small></span>
     </a>
+    <button class="menu" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><i></i></button>
     <nav aria-label="Secciones" id="nav">
       <a href="#inicio">Inicio</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#sobre-mi">Sobre mí</a>
+      <a href="#servicios">Servicios</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -146,16 +156,16 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 
 <style>
 .about{background:var(--paper)}
-.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
-.about figure{margin:0;position:relative}
-.about figure img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 30%}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(32px,6vw,96px);align-items:center}
+.about figure{margin:0;position:relative;width:100%;max-width:400px;justify-self:center}
+.about figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%}
 .about figure::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--olive);opacity:.45;z-index:-1}
 .about figure{z-index:0}
 .about h2{font-size:clamp(36px,4.4vw,56px);margin-bottom:24px}
 .about .bio p{margin:0 0 14px;max-width:58ch}
 .tools{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
 .tools b{font-weight:500;color:var(--ink);margin-right:8px}
-@media(max-width:780px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about figure{max-width:360px}}
+@media(max-width:780px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about figure{max-width:300px;justify-self:start}}
 </style>
 <section class="band about" id="sobre-mi">
   <div class="wrap">
@@ -284,7 +294,21 @@ footer a:hover{text-decoration:underline}
     </div>
   </div>
 </section>
-<footer><div class="wrap"><span>© 2026 Cuzzi Interior Design · Sofía Cuzzilla</span><nav aria-label="Pie"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="https://www.instagram.com/portfolio.cuzzi/">Instagram</a></nav></div></footer>
+<footer><div class="wrap"><span>© 2026 Cuzzi Interior Design · Sofía Cuzzilla</span><nav aria-label="Pie"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#servicios">Servicios</a><a href="https://www.instagram.com/portfolio.cuzzi/">Instagram</a></nav></div></footer>
+
+<style>
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;text-decoration:none}
+.wa b{font-weight:400;font-size:14px;background:var(--bg);color:var(--ink);padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.15);opacity:0;transform:translateX(8px);transition:opacity .3s,transform .3s;white-space:nowrap}
+.wa:hover b,.wa:focus-visible b{opacity:1;transform:none}
+.wa span{width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .3s}
+.wa:hover span{transform:scale(1.06)}
+.wa svg{width:31px;height:31px;fill:#fff}
+@media(max-width:620px){.wa span{width:54px;height:54px}.wa b{display:none}}
+</style>
+<a class="wa" href="https://wa.me/5491136009869?text=Hola%20Sof%C3%ADa%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20proyecto." aria-label="Escribime por WhatsApp" target="_blank" rel="noopener">
+  <b>Escribime por WhatsApp</b>
+  <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2C8.9 3.2 3.2 8.9 3.2 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8c1.9 1 4 1.6 6.2 1.6 7.1 0 12.8-5.7 12.8-12.8S23.1 3.2 16 3.2zm0 23.4c-2 0-3.9-.5-5.6-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7 0-5.9 4.8-10.6 10.6-10.6S26.6 10.1 26.6 16 21.9 26.6 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span>
+</a>
 
 <style>
 .sheet{position:fixed;inset:0;z-index:40;background:rgba(20,18,15,.55);display:none;justify-content:flex-end}
@@ -412,7 +436,10 @@ footer a:hover{text-decoration:underline}
     note.textContent='Listo: se abrió tu mail con la consulta. Si no se abrió, escribí a info@cuzzidesign.com.';
   });
 
-  const top=document.getElementById('top'),links=[...document.querySelectorAll('#nav a')];
+  const top=document.getElementById('top'),links=[...document.querySelectorAll('#nav a')],menu=document.getElementById('menu');
+  const setMenu=o=>{top.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')};
+  menu.addEventListener('click',()=>setMenu(!top.classList.contains('open')));
+  links.forEach(a=>a.addEventListener('click',()=>setMenu(false)));
   const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
   const onScroll=()=>{
     top.classList.toggle('solid',scrollY>window.innerHeight*0.6);
