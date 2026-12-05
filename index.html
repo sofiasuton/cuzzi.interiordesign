@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/home-1200.webp" imagesrcset="img/home-1200.webp 1200w, img/home-2400.webp 2400w" imagesizes="100vw">
+<link rel="preload" as="image" href="img/home-1200.webp" imagesrcset="img/home-1200.webp 1200w, img/home-1800.webp 1800w, img/home-2560.webp 2560w" imagesizes="100vw">
 <script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('cuzzi-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE: estudio de interiorismo editorial, sereno y cálido, como las referencias de Sofi.
@@ -126,7 +126,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 
 <style>
 .hero{position:relative;min-height:min(94vh,900px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;z-index:-2;animation:slow 16s ease-out both}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;z-index:-2;animation:slow 16s ease-out both}
 :root[data-theme=dark] .hero>img{filter:brightness(.78)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero>img{filter:brightness(.78)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(24,21,17,.64) 0%,rgba(24,21,17,.34) 42%,rgba(24,21,17,0) 70%),linear-gradient(0deg,rgba(24,21,17,.55) 0%,rgba(24,21,17,0) 45%),linear-gradient(180deg,rgba(24,21,17,.45) 0%,rgba(24,21,17,0) 22%)}
@@ -144,7 +144,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 @media(max-width:620px){.hero .where{display:none}.hero p.label::after{display:none}}
 </style>
 <section class="hero" id="inicio">
-  <img src="img/home-1200.webp" srcset="img/home-1200.webp 1200w, img/home-2400.webp 2400w" sizes="100vw" alt="Living con sillón modular gris, mesas ratonas oscuras, lámpara colgante orgánica y espejos verticales" fetchpriority="high">
+  <img src="img/home-1200.webp" srcset="img/home-1200.webp 1200w, img/home-1800.webp 1800w, img/home-2560.webp 2560w" sizes="100vw" alt="Living con sillón modular gris, mesas ratonas oscuras, lámpara colgante orgánica y espejos verticales" fetchpriority="high">
   <div class="wrap">
     <div class="copy">
       <p class="label">Sofía Cuzzilla · Diseñadora de interiores</p>
@@ -272,6 +272,94 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
         <li class="rv"><h3>Visualización 3D</h3><p>Renders para recorrer y ajustar el proyecto antes de construir.</p></li>
         <li class="rv"><h3>Planos y equipamiento</h3><p>Documentación técnica y diseño del mobiliario a medida.</p></li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.studio-band{background:var(--paper)}
+.st-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,4vw,52px)}
+.st-head h2{font-size:clamp(36px,4.4vw,56px)}
+.st-head p{margin:0 0 18px;max-width:52ch}
+.st-points{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.st-points li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:15.5px}
+.st-points li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--olive);transform:translateY(-1px)}
+.studio{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:#1d1d1b;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.45);min-height:clamp(440px,48vw,600px)}
+.vp{position:relative;display:flex;flex-direction:column;color:#c9c6bf;font:400 12px/1.3 Jost,sans-serif;min-width:0}
+.vp-bar{display:flex;align-items:center;gap:16px;padding:9px 14px;background:#2b2b29;border-bottom:1px solid #111;flex-wrap:wrap}
+.vp-bar .dots{display:flex;gap:6px}.vp-bar .dots i{width:10px;height:10px;border-radius:50%;background:#555}
+.vp-bar .dots i:first-child{background:#e06b5a}.vp-bar .dots i:nth-child(2){background:#e8b94e}.vp-bar .dots i:nth-child(3){background:#7cb663}
+.vp-bar span{opacity:.8}
+.vp-bar b{margin-left:auto;font-weight:400;opacity:.6}
+.vp-view{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse 80% 70% at 50% 85%,#4f5244 0%,#2f302a 50%,#1f1f1c 100%);transition:background 1.2s;overflow:hidden}
+.vp-view.night{background:radial-gradient(ellipse 80% 70% at 50% 85%,#3b3423 0%,#1f1d18 55%,#121110 100%)}
+.vp-view::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.vp-view svg.room{position:absolute;inset:4% 3% 9%;width:94%;height:87%}
+.room .it{opacity:0;transform:translateY(-26px);transition:opacity .6s ease,transform .9s cubic-bezier(.2,1.35,.4,1),filter .6s}
+.room .it.fade{transform:none}
+.room .it.on{opacity:1;transform:none}
+.room .it.sel{filter:drop-shadow(0 0 1.5px #f29a38) drop-shadow(0 0 1.5px #f29a38)}
+.gizmo{position:absolute;left:14px;bottom:36px;width:56px;height:56px}
+.outl{position:absolute;right:12px;top:12px;width:170px;background:rgba(40,40,38,.92);border:1px solid #111;border-radius:6px;padding:6px 0;font-size:11.5px}
+.outl p{margin:0;padding:3px 10px;opacity:.65}
+.outl ul{list-style:none;margin:0;padding:0}
+.outl li{display:flex;align-items:center;gap:7px;padding:3px 10px 3px 18px;animation:oi .5s ease both}
+.outl li::before{content:"";width:8px;height:8px;border:1.4px solid #e8a05a;border-radius:2px;transform:rotate(45deg) scale(.8)}
+.outl li.cur{background:#4b5a74;color:#fff}
+@keyframes oi{from{opacity:0;transform:translateX(8px)}}
+.vp-status{display:flex;justify-content:space-between;gap:12px;padding:7px 14px;background:#2b2b29;border-top:1px solid #111;font-size:11.5px;white-space:nowrap;overflow:hidden}
+.vp-status #bstat{overflow:hidden;text-overflow:ellipsis;color:#e9c48a}
+.chat{display:flex;flex-direction:column;background:#f7f5f1;color:#2b2925;min-width:0;border-left:1px solid #000}
+.chat-h{display:flex;align-items:center;gap:11px;padding:12px 16px;background:#fff;border-bottom:1px solid #e6e1d9}
+.chat-h .av{width:36px;height:36px;border-radius:50%;background:#d9d3c2;display:grid;place-items:center;font-weight:500;color:#5f5e43;flex:none}
+.chat-h b{display:block;font-weight:500;font-size:14.5px}
+.chat-h small{font-size:12px;color:#77726a}
+.chat-h .samp{margin-left:auto;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#99938a;text-align:right}
+.msgs{flex:1;min-height:0;overflow-y:auto;padding:16px 14px 10px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.b{max-width:86%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.4;animation:pop .45s cubic-bezier(.2,1.3,.4,1) both}
+.b.cl{align-self:flex-start;background:#fff;border:1px solid #e6e1d9;border-bottom-left-radius:5px}
+.b.me{align-self:flex-end;background:#5f5e43;color:#f5f2ed;border-bottom-right-radius:5px}
+.ok{align-self:flex-end;font-size:11.5px;color:#5f5e43;background:#e7e4d6;border-radius:999px;padding:4px 10px;animation:pop .4s ease both}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:#fff;border:1px solid #e6e1d9;border-radius:16px;border-bottom-left-radius:5px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#aaa39a;animation:dot 1s infinite}
+.b.old,.ok.old{animation:none}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.chat-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid #e6e1d9;background:#fff}
+.chat-f .steps{display:flex;gap:5px}
+.chat-f .steps i{width:18px;height:3px;border-radius:2px;background:#ddd7cc;transition:background .4s}
+.chat-f .steps i.on{background:#5f5e43}
+.replay{border:1px solid #2b2925;background:none;color:#2b2925;min-height:40px;padding:0 14px;font:500 11px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:999px}
+.replay:hover{background:#2b2925;color:#f7f5f1}
+@media(max-width:980px){.studio{grid-template-columns:minmax(0,1fr)}.vp-view{aspect-ratio:6/5;flex:none}.chat{border-left:0;border-top:1px solid #000;height:380px}.st-head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.chat-f{flex-direction:row-reverse}}
+@media(max-width:560px){.outl{display:none}.vp-bar span:nth-of-type(n+3){display:none}.vp-bar b{display:none}.gizmo{width:44px;height:44px;bottom:32px}}
+</style>
+<section class="band studio-band" id="a-tu-medida">
+  <div class="wrap">
+    <div class="st-head">
+      <div class="rv"><p class="label">A tu medida</p><h2>Tus pedidos, hechos <em>espacio.</em></h2></div>
+      <div class="rv">
+        <p>Me adapto a vos y priorizo cada preferencia y cada pedido. Lo que me contás se transforma en el render, paso a paso, para que veas tu espacio antes de construirlo.</p>
+        <ul class="st-points"><li>Escucho cada pedido, por chico que sea</li><li>Tus prioridades ordenan el proyecto</li><li>Ajustamos juntos hasta que se sienta tuyo</li></ul>
+      </div>
+    </div>
+    <div class="studio rv" id="studio">
+      <div class="vp">
+        <div class="vp-bar"><span class="dots"><i></i><i></i><i></i></span><span>Archivo</span><span>Editar</span><span>Agregar</span><span>Render</span><b>Vista 3D · Perspectiva</b></div>
+        <div class="vp-view" id="vpv">
+          <svg class="room" id="room" viewBox="0 0 600 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Render de un living que se arma según los pedidos del cliente"></svg>
+          <svg class="gizmo" viewBox="0 0 56 56" aria-hidden="true"><line x1="28" y1="28" x2="48" y2="38" stroke="#e05a5a" stroke-width="2"/><line x1="28" y1="28" x2="10" y2="38" stroke="#7cb663" stroke-width="2"/><line x1="28" y1="28" x2="28" y2="7" stroke="#5b8fe0" stroke-width="2"/><circle cx="48" cy="38" r="6" fill="#e05a5a"/><circle cx="10" cy="38" r="6" fill="#7cb663"/><circle cx="28" cy="7" r="6" fill="#5b8fe0"/><text x="48" y="41" font-size="8" text-anchor="middle" fill="#1d1d1b" font-family="sans-serif">X</text><text x="10" y="41" font-size="8" text-anchor="middle" fill="#1d1d1b" font-family="sans-serif">Y</text><text x="28" y="10" font-size="8" text-anchor="middle" fill="#1d1d1b" font-family="sans-serif">Z</text></svg>
+          <div class="outl" aria-hidden="true"><p>Escena · Living</p><ul id="outl"></ul></div>
+        </div>
+        <div class="vp-status"><span id="bstat">Listo para empezar</span><span id="bstep">0 / 6</span></div>
+      </div>
+      <div class="chat">
+        <div class="chat-h"><span class="av" aria-hidden="true">C</span><div><b>Cliente</b><small id="cstate">en línea</small></div><span class="samp">Ejemplo</span></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="chat-f"><span class="steps" id="bsteps"><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="replay" id="replay" type="button">Ver de nuevo ↺</button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -516,7 +604,7 @@ footer a:hover{text-decoration:underline}
   const W={'img/techiq-fundas':1280,'img/techiq-mostrador':1280,'img/techiq-tablets':960,'img/techiq-espejo':960,'img/lazo-pergola':1440,'img/lazo-moodboard':1500,'img/barbie-1':1440,'img/barbie-2':980,'img/barbie-3':1440,'img/barbie-4':980,'img/circular-1':1440,'img/circular-2':1080,'img/circular-3':1080,'img/circular-4':1080,'img/circular-concepto':1080,'img/mathienzo-1':1080,'img/mathienzo-2':1080,'img/mathienzo-3':1080,'img/mathienzo-4':1080,'img/loft-1':980,'img/loft-2':980,'img/loft-3':980,'img/loft-4':980,'img/malabia-1':1080,'img/malabia-2':1080,'img/malabia-3':1080,'img/tostado-2':1080,'img/tostado-3':1080};
   const src=(b,sizes)=>`src="${b}-800.webp" srcset="${b}-800.webp 800w, ${b}-1600.webp ${W[b]||1600}w" sizes="${sizes}"`;
 
-  const EN={"Ir a los proyectos": "Skip to projects", "Apagá la luz": "Turn off the light", "Prendé la luz": "Turn on the light", "Inicio": "Home", "Proyectos": "Projects", "Sobre mí": "About", "Servicios": "Services", "Contacto": "Contact", "Sofía Cuzzilla · Diseñadora de interiores": "Sofía Cuzzilla · Interior designer", "Espacios con vida en cada": "Spaces that come alive in every", "detalle.": "detail.", "Diseño de interiores para locales comerciales, stands y viviendas: del concepto y la visualización 3D a la planimetría y el mobiliario a medida.": "Interior design for retail stores, trade-show stands and homes: from concept and 3D visualization to technical drawings and custom furniture.", "Ver proyectos": "See projects", "Proyectos destacados": "Featured projects", "Tocá un proyecto para ver la ficha completa": "Tap a project to see the full case", "¿Tenés un local o un espacio para": "Do you have a store or a space to", "diseñar?": "design?", "Hablemos": "Let's talk", "Por WhatsApp": "On WhatsApp", "Cada proyecto refleja a quienes lo": "Every project reflects the people who", "habitan.": "live in it.", "Soy diseñadora de interiores recibida en la Universidad de Palermo y me apasiona el diseño desde muy chica. Me encanta el proceso creativo: imaginar cómo un ambiente puede cambiar hasta darle vida con cada detalle.": "I'm an interior designer, graduated from Universidad de Palermo, and I've loved design since I was a child. I enjoy the creative process: imagining how a room can change until every detail brings it to life.", "Soy curiosa, entusiasta y abierta a nuevas ideas. Disfruto trabajar en equipo y escuchar distintos puntos de vista, porque creo que las mejores soluciones nacen de la colaboración.": "I'm curious, enthusiastic and open to new ideas. I enjoy working in teams and hearing different points of view, because I believe the best solutions come from collaboration.", "Soy detallista y dedicada: busco que cada proyecto refleje no solo mi estilo, sino también la esencia de quienes lo habitan.": "I'm detail-oriented and committed: I want every project to reflect not only my style, but also the essence of the people who live in it.", "Herramientas": "Tools", "SketchUp · AutoCAD · Twinmotion · Paquete Adobe · Paquete Office · Canva": "SketchUp · AutoCAD · Twinmotion · Adobe Suite · Microsoft Office · Canva", "Diseño retail": "Retail design", "Locales y stands donde el producto es protagonista y la marca se vive en el espacio.": "Stores and stands where the product takes center stage and the brand comes alive in the space.", "Visualización 3D": "3D visualization", "Renders realistas para ver el espacio terminado antes de construirlo.": "Realistic renders to see the finished space before it's built.", "Planimetría": "Technical drawings", "Planos técnicos claros para que la obra se ejecute como se diseñó.": "Clear technical plans so the work is built exactly as designed.", "Equipamiento y mobiliario": "Fixtures and furniture", "Muebles y exhibidores a medida, pensados para cada uso y cada espacio.": "Custom furniture and displays, designed for each use and each space.", "Cómo trabajo": "How I work", "Del primer encuentro al último": "From the first meeting to the last", "Escucha": "Listening", "Conozco el espacio, la marca y a las personas que lo van a usar.": "I get to know the space, the brand and the people who will use it.", "Concepto": "Concept", "Defino la idea, la paleta y los materiales que le dan identidad.": "I define the idea, the palette and the materials that give it identity.", "Renders para recorrer y ajustar el proyecto antes de construir.": "Renders to walk through and refine the project before building.", "Planos y equipamiento": "Plans and fixtures", "Documentación técnica y diseño del mobiliario a medida.": "Technical documentation and custom furniture design.", "El proceso, posteo a": "The process, post by", "posteo.": "post.", "En @portfolio.cuzzi comparto renders, moodboards, planos y el detrás de cada proyecto.": "On @portfolio.cuzzi I share renders, moodboards, plans and the story behind each project.", "Seguir en Instagram": "Follow on Instagram", "publicaciones": "posts", "Seguir": "Follow", "Mensaje": "Message", "Hablemos de tu": "Let's talk about your", "espacio.": "space.", "Contame sobre tu proyecto y te respondo a la brevedad.": "Tell me about your project and I'll get back to you soon.", "Nombre": "Name", "Email o teléfono": "Email or phone", "Tipo de proyecto": "Project type", "Local comercial": "Retail store", "Stand": "Stand", "Gastronomía": "Hospitality", "Vivienda": "Residential", "Otro": "Other", "Contame sobre tu proyecto": "Tell me about your project", "Enviar consulta": "Send inquiry", "Tu consulta le llega directo a Sofía y te responde a la brevedad.": "Your inquiry goes straight to Sofía, and she'll reply soon.", "Teléfono": "Phone", "Estudio": "Studio", "Escribime por WhatsApp": "Message me on WhatsApp", "@Cuzzi Interior Design, inicio": "Cuzzi Interior Design, home", "@Abrir menú": "Open menu", "@Cerrar menú": "Close menu", "@Secciones": "Sections", "@Pie": "Footer", "@Living con sillón modular gris, mesas ratonas oscuras, lámpara colgante orgánica y espejos verticales": "Living room with a grey modular sofa, dark coffee tables, an organic pendant light and vertical mirrors", "@Retrato de Sofía Cuzzilla": "Portrait of Sofía Cuzzilla", "@Ver el perfil @portfolio.cuzzi en Instagram": "See the @portfolio.cuzzi profile on Instagram", "@Escribime por WhatsApp": "Message me on WhatsApp", "@Imagen ampliada": "Enlarged image", "@Cerrar": "Close", "@Apagar la luz: pasar a modo oscuro": "Turn off the light: switch to dark mode", "@Prender la luz: pasar a modo claro": "Turn on the light: switch to light mode", "Ver ficha de": "See the case for", "Proyecto anterior": "Previous project", "Proyecto siguiente": "Next project", "Cerrar ficha": "Close case", "Siguiente proyecto:": "Next project:", "Obra realizada": "Built project", "Proyecto académico · Universidad de Palermo": "Academic project · Universidad de Palermo", "Completá tu nombre, un email o teléfono, y contame un poco sobre el proyecto.": "Please add your name, an email or phone, and a few words about the project.", "Enviando…": "Sending…", "¡Gracias! Tu consulta llegó. Sofía te va a responder a la brevedad.": "Thank you! Your inquiry arrived. Sofía will reply soon.", "No se pudo enviar. Escribí a sofiacuzzilla@gmail.com o por WhatsApp al 11 3600-9869.": "It couldn't be sent. Write to sofiacuzzilla@gmail.com or on WhatsApp at +54 9 11 3600-9869.", "__title": "Cuzzi Interior Design · Sofía Cuzzilla", "__desc": "Portfolio of Sofía Cuzzilla, interior designer in Palermo, Buenos Aires. Retail, stands, hospitality and residential design: 3D visualization, technical drawings and custom furniture.", "__wa": "Hi Sofía, I saw your portfolio and I'd like to ask about a project."};
+  const EN={"A tu medida": "Made for you", "Tus pedidos, hechos": "Your requests, turned into", "Me adapto a vos y priorizo cada preferencia y cada pedido. Lo que me contás se transforma en el render, paso a paso, para que veas tu espacio antes de construirlo.": "I adapt to you and prioritize every preference and every request. What you tell me becomes part of the render, step by step, so you can see your space before it's built.", "Escucho cada pedido, por chico que sea": "I listen to every request, however small", "Tus prioridades ordenan el proyecto": "Your priorities shape the project", "Ajustamos juntos hasta que se sienta tuyo": "We fine-tune it together until it feels like yours", "Archivo": "File", "Editar": "Edit", "Agregar": "Add", "Vista 3D · Perspectiva": "3D Viewport · Perspective", "Escena · Living": "Scene · Living room", "Cliente": "Client", "Ejemplo": "Sample", "Ver de nuevo ↺": "Play again ↺", "@Render de un living que se arma según los pedidos del cliente": "Render of a living room that is built up from the client's requests","Ir a los proyectos": "Skip to projects", "Apagá la luz": "Turn off the light", "Prendé la luz": "Turn on the light", "Inicio": "Home", "Proyectos": "Projects", "Sobre mí": "About", "Servicios": "Services", "Contacto": "Contact", "Sofía Cuzzilla · Diseñadora de interiores": "Sofía Cuzzilla · Interior designer", "Espacios con vida en cada": "Spaces that come alive in every", "detalle.": "detail.", "Diseño de interiores para locales comerciales, stands y viviendas: del concepto y la visualización 3D a la planimetría y el mobiliario a medida.": "Interior design for retail stores, trade-show stands and homes: from concept and 3D visualization to technical drawings and custom furniture.", "Ver proyectos": "See projects", "Proyectos destacados": "Featured projects", "Tocá un proyecto para ver la ficha completa": "Tap a project to see the full case", "¿Tenés un local o un espacio para": "Do you have a store or a space to", "diseñar?": "design?", "Hablemos": "Let's talk", "Por WhatsApp": "On WhatsApp", "Cada proyecto refleja a quienes lo": "Every project reflects the people who", "habitan.": "live in it.", "Soy diseñadora de interiores recibida en la Universidad de Palermo y me apasiona el diseño desde muy chica. Me encanta el proceso creativo: imaginar cómo un ambiente puede cambiar hasta darle vida con cada detalle.": "I'm an interior designer, graduated from Universidad de Palermo, and I've loved design since I was a child. I enjoy the creative process: imagining how a room can change until every detail brings it to life.", "Soy curiosa, entusiasta y abierta a nuevas ideas. Disfruto trabajar en equipo y escuchar distintos puntos de vista, porque creo que las mejores soluciones nacen de la colaboración.": "I'm curious, enthusiastic and open to new ideas. I enjoy working in teams and hearing different points of view, because I believe the best solutions come from collaboration.", "Soy detallista y dedicada: busco que cada proyecto refleje no solo mi estilo, sino también la esencia de quienes lo habitan.": "I'm detail-oriented and committed: I want every project to reflect not only my style, but also the essence of the people who live in it.", "Herramientas": "Tools", "SketchUp · AutoCAD · Twinmotion · Paquete Adobe · Paquete Office · Canva": "SketchUp · AutoCAD · Twinmotion · Adobe Suite · Microsoft Office · Canva", "Diseño retail": "Retail design", "Locales y stands donde el producto es protagonista y la marca se vive en el espacio.": "Stores and stands where the product takes center stage and the brand comes alive in the space.", "Visualización 3D": "3D visualization", "Renders realistas para ver el espacio terminado antes de construirlo.": "Realistic renders to see the finished space before it's built.", "Planimetría": "Technical drawings", "Planos técnicos claros para que la obra se ejecute como se diseñó.": "Clear technical plans so the work is built exactly as designed.", "Equipamiento y mobiliario": "Fixtures and furniture", "Muebles y exhibidores a medida, pensados para cada uso y cada espacio.": "Custom furniture and displays, designed for each use and each space.", "Cómo trabajo": "How I work", "Del primer encuentro al último": "From the first meeting to the last", "Escucha": "Listening", "Conozco el espacio, la marca y a las personas que lo van a usar.": "I get to know the space, the brand and the people who will use it.", "Concepto": "Concept", "Defino la idea, la paleta y los materiales que le dan identidad.": "I define the idea, the palette and the materials that give it identity.", "Renders para recorrer y ajustar el proyecto antes de construir.": "Renders to walk through and refine the project before building.", "Planos y equipamiento": "Plans and fixtures", "Documentación técnica y diseño del mobiliario a medida.": "Technical documentation and custom furniture design.", "El proceso, posteo a": "The process, post by", "posteo.": "post.", "En @portfolio.cuzzi comparto renders, moodboards, planos y el detrás de cada proyecto.": "On @portfolio.cuzzi I share renders, moodboards, plans and the story behind each project.", "Seguir en Instagram": "Follow on Instagram", "publicaciones": "posts", "Seguir": "Follow", "Mensaje": "Message", "Hablemos de tu": "Let's talk about your", "espacio.": "space.", "Contame sobre tu proyecto y te respondo a la brevedad.": "Tell me about your project and I'll get back to you soon.", "Nombre": "Name", "Email o teléfono": "Email or phone", "Tipo de proyecto": "Project type", "Local comercial": "Retail store", "Stand": "Stand", "Gastronomía": "Hospitality", "Vivienda": "Residential", "Otro": "Other", "Contame sobre tu proyecto": "Tell me about your project", "Enviar consulta": "Send inquiry", "Tu consulta le llega directo a Sofía y te responde a la brevedad.": "Your inquiry goes straight to Sofía, and she'll reply soon.", "Teléfono": "Phone", "Estudio": "Studio", "Escribime por WhatsApp": "Message me on WhatsApp", "@Cuzzi Interior Design, inicio": "Cuzzi Interior Design, home", "@Abrir menú": "Open menu", "@Cerrar menú": "Close menu", "@Secciones": "Sections", "@Pie": "Footer", "@Living con sillón modular gris, mesas ratonas oscuras, lámpara colgante orgánica y espejos verticales": "Living room with a grey modular sofa, dark coffee tables, an organic pendant light and vertical mirrors", "@Retrato de Sofía Cuzzilla": "Portrait of Sofía Cuzzilla", "@Ver el perfil @portfolio.cuzzi en Instagram": "See the @portfolio.cuzzi profile on Instagram", "@Escribime por WhatsApp": "Message me on WhatsApp", "@Imagen ampliada": "Enlarged image", "@Cerrar": "Close", "@Apagar la luz: pasar a modo oscuro": "Turn off the light: switch to dark mode", "@Prender la luz: pasar a modo claro": "Turn on the light: switch to light mode", "Ver ficha de": "See the case for", "Proyecto anterior": "Previous project", "Proyecto siguiente": "Next project", "Cerrar ficha": "Close case", "Siguiente proyecto:": "Next project:", "Obra realizada": "Built project", "Proyecto académico · Universidad de Palermo": "Academic project · Universidad de Palermo", "Completá tu nombre, un email o teléfono, y contame un poco sobre el proyecto.": "Please add your name, an email or phone, and a few words about the project.", "Enviando…": "Sending…", "¡Gracias! Tu consulta llegó. Sofía te va a responder a la brevedad.": "Thank you! Your inquiry arrived. Sofía will reply soon.", "No se pudo enviar. Escribí a sofiacuzzilla@gmail.com o por WhatsApp al 11 3600-9869.": "It couldn't be sent. Write to sofiacuzzilla@gmail.com or on WhatsApp at +54 9 11 3600-9869.", "__title": "Cuzzi Interior Design · Sofía Cuzzilla", "__desc": "Portfolio of Sofía Cuzzilla, interior designer in Palermo, Buenos Aires. Retail, stands, hospitality and residential design: 3D visualization, technical drawings and custom furniture.", "__wa": "Hi Sofía, I saw your portfolio and I'd like to ask about a project."};
   const PEN={"techiq": {"tag": "Retail", "where": "Phone accessories store", "alt": "Oak display wall with graphite backing and LED lighting at the TechIQ store", "text": ["Full interior design for a store selling accessories for phones, tablets, watches and headphones. Every detail is designed so the product takes center stage.", "Custom fixtures, built-in lighting and a clear flow between display walls and counters."], "list": [["Furniture", "Custom displays and furniture in light oak veneer"], ["Lighting", "Graphite-backed niches with linear LED on the sides"], ["Counters", "Display cases with glass tops and storage drawers"], ["Display", "Slatwall panels with signage by category and vertical slats"], ["Community", "Organic “Subí tu foto” (post your photo) mirror for the brand's social media"]], "pics": ["Phone case wall and display counter", "Counter and slat cladding", "Tablet corner", "Slatwall and “Subí tu foto” mirror"]}, "stand-barbie": {"tag": "Trade-show stand", "where": "Centro Costa Salguero, Buenos Aires", "alt": "Render of the pink stand with two pavilions, a car and a reflecting pool", "text": ["Exhibition stand for the Barbie brand at Centro Costa Salguero, inspired by the world of the movie.", "The design starts from the brand's symbol."], "list": [["Structure", "Drywall and acrylic in shades of pink"], ["Furniture", "Eero Saarinen's Pedestal Collection and custom pieces"], ["Deliverable", "3D visualization"], ["Context", "Academic project · Universidad de Palermo · Interior Design V, Cervantes studio"]], "pics": ["Overall view of the stand", "Barbieland pavilion with a lit path", "Inside the pink pavilion", "View of the whole stand", "Pavilion with the pink car"]}, "tostado-cafe-club": {"tag": "Hospitality", "where": "Restaurant", "alt": "Render of the café terrace with a wooden deck and natural-fiber chairs", "text": ["Design for a Tostado Café Club restaurant based on the idea of continuity: organic textures and shapes that respect the brand's signature palette.", "Monochrome textures bring subtlety and sophistication."], "list": [["Concept", "Continuity, organic shapes"], ["Deliverable", "3D visualization"], ["Context", "Academic project · Universidad de Palermo · Interior Design II, Churruarin studio"]], "pics": ["Terrace", "Double-height dining room with city views", "Lounge area with a green wall"]}, "casa-de-campo": {"tag": "Residential", "where": "Salto Grande, Concordia", "alt": "Render of the country house living room with a grey modular sofa and wooden dining table", "text": ["A house in Concordia, Salto Grande: a place to grow, with just the right balance between modern life and the feeling of waking up in paradise.", "Natural materials bring warmth and create a welcoming space."], "list": [["Location", "Concordia, Entre Ríos, Argentina"], ["Deliverable", "3D visualization"]], "pics": ["Living and dining room"]}, "lazo-ancestral": {"tag": "Landscape design", "where": "Garden, porch and pool", "alt": "Night render of the pool with brick walls and wall lights", "text": ["Landscape design for a house garden: a pool, a porch and a pergola covered in climbing plants, designed to be enjoyed by day and by night.", "Brick, stone, granite and wood are paired with a soft green that connects the house with the garden."], "list": [["Materials", "Cement tiles, stone, granite, brick and wood"], ["Details", "Gold hardware and green paint"], ["Lighting", "Wall lights and lit planters"], ["Drawings", "Spring / summer plan, 1:50 scale"], ["Context", "Academic project · Universidad de Palermo · Integral Studio II, Cowper studio"]], "pics": ["The pool at night", "The house and garden by day", "Pergola with climbing plants", "Materials moodboard", "Spring / summer plan, 1:50 scale"]}, "loft-permanenza": {"tag": "Residential", "where": "Urban loft", "alt": "Render of the loft living room with a white sofa, blue cushions and a window onto the city", "text": ["A loft with city views: an open living room, kitchen with island and dining area, plus a bedroom separated by a black-framed glass partition.", "White brick, wood floors and black and blue accents create a bright, calm interior."], "list": [["Kitchen", "Black marble island with bar stools"], ["Bedroom", "Black-framed glass partition"], ["Context", "Academic project · Universidad de Palermo · Interior Design II, Cowper studio"]], "pics": ["Living room with city views", "Kitchen with a black marble island", "Dining area", "Bedroom behind the glass partition"]}, "circular-connection": {"tag": "Furniture design", "where": "Furniture for kindergarten", "alt": "Render of kindergarten children sitting on the circular wooden furniture with colorful cushions", "text": ["Furniture designed for kindergarten children, so they can interact with their classmates, do different activities, store their belongings and have a moment to themselves.", "It is made of modules that fit together into a circle and still work on their own when separated."], "list": [["Users", "Children aged 4 to 5, kindergarten"], ["Dimensions", "Ø 2.34 m circle · 0.90 × 0.48 m module · 34 cm high"], ["Context", "Academic project · Universidad de Palermo · Interior Studio V, Bello studio"]], "pics": ["The full circle in use", "Separate modules", "The classroom", "Teacher's corner", "Concept, plan and elevations"]}, "hall-malabia": {"tag": "Building lobby", "where": "Entrance lobby", "alt": "Night render of the lobby with wave wall panels, a two-ring pendant light and black armchairs", "text": ["Redesign of a building's entrance lobby: 3D wave wall panels, marble floors and a two-ring pendant light that leads the way to the stairs.", "A waiting corner with black armchairs and a black-and-white artwork gives the hallway character."], "list": [["Materials", "Marble, 3D panels and linear lighting"], ["Context", "Academic project · Universidad de Palermo · Technology I, Mullet studio"]], "pics": ["The lobby at night", "Waiting corner and stairs", "View toward the entrance"]}, "mathienzo": {"tag": "Retail store", "where": "Sustainable retail store", "alt": "Render of the store with a burgundy wall, displays on a fountain and a glass mezzanine", "text": ["A retail store with a sustainable spirit: bulk dispensers built into a burgundy wall, a wooden counter and a recycling and compost area.", "A glass mezzanine, concrete ceilings and a central fountain with displays organize the route through the store."], "list": [["Palette", "Burgundy, aqua green and light oak"], ["Fixtures", "Bulk dispensers, slatted counter and high tables"], ["Context", "Academic project · Universidad de Palermo · Interior Design III, Rivera Bigolin studio"]], "pics": ["Main hall", "Wall of bulk dispensers", "High-table area", "Recycling and compost"]}};
   let lang='es';try{if(localStorage.getItem('cuzzi-lang')==='en')lang='en'}catch(e){}
   const t=x=>lang==='en'&&EN[x]?EN[x]:x;
@@ -616,12 +704,108 @@ footer a:hover{text-decoration:underline}
     links.forEach((a,i)=>a.classList.toggle('on',i===k&&scrollY>40));
   };
   addEventListener('scroll',onScroll,{passive:true});onScroll();
+  let relangStudio=()=>{};
+  {
+    const room=document.getElementById('room');
+    const K=25,C=K*.866,S=K*.5,OX=300,OY=170;
+    const pt=(x,y,z=0)=>[OX+(x-y)*C,OY+(x+y)*S-z*K];
+    const ps=a=>a.map(q=>pt(...q).map(v=>v.toFixed(1)).join(',')).join(' ');
+    const poly=(a,f,x='')=>`<polygon points="${ps(a)}" fill="${f}" ${x}/>`;
+    const box=(x,y,z,w,d,h,c)=>poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],c[1])+poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],c[2])+poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],c[0]);
+    const ln=(a,b,st,w=1)=>{const p1=pt(...a),p2=pt(...b);return `<line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="${st}" stroke-width="${w}" stroke-linecap="round"/>`};
+    const G=['#a6a6a9','#8b8b90','#76767b'],OAK=['#e2d0b3','#c9b392','#b39d7c'],BLK=['#3b3b40','#2a2a2e','#222226'],DESK=['#ece7df','#d3ccc1','#c1baae'];
+    const defs=`<defs>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d6" stop-opacity=".75"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></linearGradient>
+      <radialGradient id="warm"><stop offset="0" stop-color="#ffd08a" stop-opacity=".85"/><stop offset=".45" stop-color="#ffb860" stop-opacity=".28"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient>
+      <radialGradient id="skyg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#fdf0d4"/></radialGradient>
+      <filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+      <filter id="bl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>`;
+    let planks='';for(let y=.65;y<10;y+=.65)planks+=ln([0,y,0],[10,y,0],'#c6a679',.7);
+    for(let i=0,y=0;y<10;y+=.65,i++){const off=(i%3)*1.6+.8;for(let x=off;x<10;x+=4.8)planks+=ln([x,y,0],[x,Math.min(10,y+.65),0],'#c6a679',.6)}
+    const base=
+      poly([[0,10,0],[10,10,0],[10,10,-.35],[0,10,-.35]],'#8f897f')+poly([[10,0,0],[10,10,0],[10,10,-.35],[10,0,-.35]],'#a49d92')+
+      poly([[0,0,0],[10,0,0],[10,10,0],[0,10,0]],'#cbc6be');
+    const wood=`<g class="it fade" data-k="wood">${poly([[0,0,0],[10,0,0],[10,10,0],[0,10,0]],'#dcc097')}${planks}</g>`;
+    const walls=
+      poly([[0,0,0],[0,10,0],[0,10,6],[0,0,6]],'#ece8e1')+poly([[0,0,0],[10,0,0],[10,0,6],[0,0,6]],'#e1dcd4')+
+      poly([[0,0,6],[0,10,6],[-.3,10,6],[-.3,-.3,6]],'#f6f3ee')+poly([[0,0,6],[10,0,6],[10,-.3,6],[-.3,-.3,6]],'#f6f3ee')+
+      poly([[-.3,10,-.35],[0,10,-.35],[0,10,6],[-.3,10,6]],'#b7b0a6')+poly([[10,-.3,-.35],[10,0,-.35],[10,0,6],[10,-.3,6]],'#c9c2b7')+
+      poly([[0,0,0],[0,10,0],[0,10,.25],[0,0,.25]],'#ddd7ce')+poly([[0,0,0],[10,0,0],[10,0,.25],[0,0,.25]],'#d4cec4');
+    const win=poly([[4.05,0,1.85],[8.55,0,1.85],[8.55,0,5.15],[4.05,0,5.15]],'#f4f1ec')+poly([[4.2,0,2],[8.4,0,2],[8.4,0,5],[4.2,0,5]],'#8ea2ab');
+    const winMull=ln([6.3,0,2],[6.3,0,5],'#f4f1ec',2.2)+ln([4.2,0,3.5],[8.4,0,3.5],'#f4f1ec',2.2);
+    const bright=`<g class="it fade" data-k="bright">${poly([[4.2,0,2],[8.4,0,2],[8.4,0,5],[4.2,0,5]],'#fff6df','filter="url(#bl)"')}${poly([[4.2,0,2],[8.4,0,2],[8.4,0,5],[4.2,0,5]],'url(#skyg)')}${winMull}${poly([[4.5,.3,.02],[8.6,.3,.02],[9.7,4.8,.02],[5.6,4.8,.02]],'url(#sun)','filter="url(#bl2)"')}</g>`;
+    let folds='';for(let x=4.1;x<8.8;x+=.32)folds+=ln([x,.18,.5],[x,.18,5.4],'rgba(255,255,255,.75)',.8);
+    const curtain=`<g class="it" data-k="bright">${ln([3.7,.18,5.55],[8.9,.18,5.55],'#8c8478',1.6)}${poly([[3.85,.18,.45],[6.2,.18,.45],[6.2,.18,5.45],[3.85,.18,5.45]],'rgba(255,253,248,.5)')}${poly([[6.4,.18,.45],[8.75,.18,.45],[8.75,.18,5.45],[6.4,.18,5.45]],'rgba(255,253,248,.5)')}${folds}</g>`;
+    let books='';[[2.45,['#b79f86','#7d8b7a','#d9c9b5','#5f5e43']],[3.45,['#c8b5a0','#8f9aa3','#e3d6c4']]].forEach(([z,cs])=>{cs.forEach((c,i)=>{books+=box(1.5+i*.2,.08,z+.1,.17,.45,.55+(i%2)*.12,[c,c,c])})});
+    const shelves=`${[2.4,3.4,4.4].map(z=>box(1.3,0,z,2.1,.65,.1,OAK)).join('')}${books}${box(2.6,.15,4.5,.45,.45,.45,['#e7ded1','#d7cbb9','#c8baa5'])}`;
+    const desk=`${box(5.5,.2,0,.12,1.5,1.75,DESK)}${box(8.2,.2,0,1.05,1.5,1.75,DESK)}${ln([8.25,1.7,.6],[9.2,1.7,.6],'#b5ad9f',1)}${ln([8.25,1.7,1.2],[9.2,1.7,1.2],'#b5ad9f',1)}${box(5.4,.15,1.75,3.95,1.7,.12,DESK)}${box(6.5,.5,1.87,.95,.65,.04,BLK)}${box(6.5,.45,1.91,.95,.06,.6,['#2b2b2e','#1d1d20','#141416'])}${box(8.6,.5,1.87,.22,.22,.3,['#e9e2d6','#c9b9a0','#b8a78d'])}`;
+    const chair=`${ln([7.05,2.75,0],[7.05,2.75,1.05],'#2a2a2e',2.4)}${ln([6.55,2.75,0],[7.55,2.75,0],'#2a2a2e',2)}${ln([7.05,2.25,0],[7.05,3.25,0],'#2a2a2e',2)}${box(6.5,2.2,1.05,1.1,1.1,.16,BLK)}${box(6.5,3.15,1.21,1.1,.16,1.25,BLK)}`;
+    const living=`${poly([[2.6,2.3,.01],[7.1,2.3,.01],[7.1,7.7,.01],[2.6,7.7,.01]],'#e9e3d9')}${poly([[2.85,2.55,.012],[6.85,2.55,.012],[6.85,7.45,.012],[2.85,7.45,.012]],'none','stroke="#d6cdbf" stroke-width="1"')}
+      ${box(.2,2.5,0,2.3,5,.9,G)}${box(.2,2.5,.9,.6,5,1.15,G)}${box(.8,2.5,.9,1.7,.55,.55,G)}
+      ${box(.85,3.15,.9,.32,.95,.8,['#dccab0','#c9b594','#b8a483'])}${box(.85,5.9,.9,.32,.95,.8,['#cdb79a','#b9a283','#a89272'])}${box(1.9,4.2,.9,.5,2.6,.05,['#c4c0b8','#b0aca4','#a29e96'])}
+      ${box(.8,6.95,.9,1.7,.55,.55,G)}
+      ${[[3.85,4.2],[5.45,4.2],[3.85,5.5],[5.45,5.5]].map(([x,y])=>box(x,y,0,.12,.12,.75,BLK)).join('')}${box(3.7,4.05,.75,1.95,1.6,.14,['#4c4239','#3b332c','#2f2823'])}${box(4.3,4.6,.89,.3,.3,.42,['#efe9df','#d8cfc1','#c7bdae'])}${box(4.95,4.75,.89,.55,.4,.06,['#cdb894','#b49f7c','#a28d6a'])}</g>`;
+    const pb=pt(1.45,8.75,1);let leaves='';
+    [[-38,30,'#6e8a58'],[-14,36,'#86a26c'],[10,34,'#6e8a58'],[32,28,'#94ad78'],[-26,24,'#5f7a4c'],[22,22,'#7d9963'],[0,40,'#9db582']].forEach(([a,l,c])=>{leaves+=`<ellipse cx="${pb[0].toFixed(1)}" cy="${(pb[1]-l).toFixed(1)}" rx="4.5" ry="${l}" fill="${c}" transform="rotate(${a} ${pb[0].toFixed(1)} ${pb[1].toFixed(1)})"/>`});
+    const pb2=pt(3.05,.35,4.95);let leaves2='';[[-30,12],[0,15],[28,12]].forEach(([a,l])=>{leaves2+=`<ellipse cx="${pb2[0].toFixed(1)}" cy="${(pb2[1]-l).toFixed(1)}" rx="2.6" ry="${l}" fill="#7d9963" transform="rotate(${a} ${pb2[0].toFixed(1)} ${pb2[1].toFixed(1)})"/>`});
+    const green=`<g class="it" data-k="green">${box(1.05,8.35,0,.8,.8,1,['#e6dccd','#d3c7b5','#c2b6a3'])}${leaves}${leaves2}</g>`;
+    const lb=pt(9.1,5.4,0),lt=pt(9.1,5.4,4.9),ls=pt(7.4,4.1,4.75);
+    const lamp=`<g class="it" data-k="night"><ellipse cx="${lb[0].toFixed(1)}" cy="${lb[1].toFixed(1)}" rx="11" ry="5.5" fill="#262626"/><path d="M${lb[0].toFixed(1)} ${lb[1].toFixed(1)} L${lt[0].toFixed(1)} ${lt[1].toFixed(1)} Q${((lt[0]+ls[0])/2).toFixed(1)} ${(lt[1]-34).toFixed(1)} ${ls[0].toFixed(1)} ${(ls[1]-6).toFixed(1)}" fill="none" stroke="#262626" stroke-width="2.4" stroke-linecap="round"/><polygon points="${ls[0]-11},${ls[1]+10} ${ls[0]+11},${ls[1]+10} ${ls[0]+6},${ls[1]-6} ${ls[0]-6},${ls[1]-6}" fill="#efe6d4"/></g>`;
+    const fl=pt(7.4,4.1,0);
+    const night=`<g class="it fade" data-k="night">${poly([[-.3,10,6],[-.3,10,-.35],[10,10,-.35],[10,-.3,-.35],[10,-.3,6],[-.3,-.3,6]],'rgba(12,10,20,.42)')}<ellipse cx="${fl[0].toFixed(1)}" cy="${fl[1].toFixed(1)}" rx="120" ry="62" fill="url(#warm)"/><circle cx="${ls[0].toFixed(1)}" cy="${(ls[1]+10).toFixed(1)}" r="70" fill="url(#warm)"/><polygon points="${ls[0]-11},${ls[1]+10} ${ls[0]+11},${ls[1]+10} ${ls[0]+6},${ls[1]-6} ${ls[0]-6},${ls[1]-6}" fill="#fff1d2"/></g>`;
+    room.innerHTML=defs+base+wood+walls+win+winMull+bright+curtain+`<g class="it" data-k="work">${shelves}${desk}${chair}</g>`+`<g class="it" data-k="living">`+living+green+lamp+night;
+
+    const M=[
+      {k:'living',es:'Hola Sofía, quiero el living en tonos grises.',en:"Hi Sofía, I'd like the living room in shades of grey.",ies:'Sillón modular gris',ien:'Grey modular sofa'},
+      {k:'wood',es:'Para el piso me encanta la madera clara.',en:'I love light wood for the floor.',ies:'Piso de roble claro',ien:'Light oak floor'},
+      {k:'bright',es:'Quiero más luminosidad, con una cortina que filtre la luz pero no me deje a oscuras.',en:'I want more light, with a curtain that filters it without leaving me in the dark.',ies:'Cortina de voile',ien:'Sheer voile curtain'},
+      {k:'work',es:'Trabajo desde casa, ¿sumamos un escritorio?',en:'I work from home, can we add a desk?',ies:'Escritorio y estantes',ien:'Desk and shelves'},
+      {k:'green',es:'Y algo de verde, por favor.',en:'And some greenery, please.',ies:'Plantas',ien:'Plants'},
+      {k:'night',es:'Para la noche, una luz cálida.',en:'For the evenings, a warm light.',ies:'Lámpara de arco',ien:'Arc floor lamp'}
+    ];
+    const DONE={es:'¡Listo! Así queda tu espacio. ¿Ajustamos algo más?',en:'Done! This is your space. Anything else to adjust?'};
+    const msgs=document.getElementById('msgs'),outl=document.getElementById('outl'),stat=document.getElementById('bstat'),step=document.getElementById('bstep'),cstate=document.getElementById('cstate'),steps=[...document.querySelectorAll('#bsteps i')],vpv=document.getElementById('vpv');
+    const L=o=>lang==='en'?o.en:o.es;
+    const T={ready:{es:'Listo para empezar',en:'Ready to start'},added:{es:'Agregado: ',en:'Added: '},done:{es:'Render terminado',en:'Render finished'},online:{es:'en línea',en:'online'},typing:{es:'escribiendo…',en:'typing…'},ok:{es:'Agregado al render · ',en:'Added to the render · '}};
+    let timers=[],shown=0,running=false;
+    const later=(f,ms)=>timers.push(setTimeout(f,ms));
+    const esc=x=>x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+    let fin=false;
+    const draw=(n,final,anim=true)=>{fin=final;
+      msgs.innerHTML=M.slice(0,n).map((m,i)=>`<div class="b cl${anim&&i===n-1&&!final?'':' old'}">${esc(L(m))}</div><div class="ok${anim&&i===n-1&&!final?'':' old'}">✓ ${esc(L(T.ok))}${esc(lang==='en'?m.ien:m.ies)}</div>`).join('')+(final?`<div class="b me${anim?'':' old'}">${esc(L(DONE))}</div>`:'');
+      outl.innerHTML=M.slice(0,n).map((m,i)=>`<li class="${i===n-1?'cur':''}">${esc(lang==='en'?m.ien:m.ies)}</li>`).join('');
+      stat.textContent=n===0?L(T.ready):final?L(T.done):L(T.added)+(lang==='en'?M[n-1].ien:M[n-1].ies);
+      step.textContent=`${n} / ${M.length}`;steps.forEach((s,i)=>s.classList.toggle('on',i<n));
+      msgs.scrollTop=msgs.scrollHeight;
+    };
+    const setItems=n=>{const ks=M.slice(0,n).map(m=>m.k);room.querySelectorAll('.it').forEach(g=>g.classList.toggle('on',ks.includes(g.dataset.k)));vpv.classList.toggle('night',ks.includes('night'))};
+    const reset=()=>{timers.forEach(clearTimeout);timers=[];shown=0;setItems(0);draw(0,false);cstate.textContent=L(T.online)};
+    const run=()=>{
+      reset();running=true;
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){shown=M.length;setItems(shown);draw(shown,true);return}
+      let t=700;
+      M.forEach((m,i)=>{
+        later(()=>{cstate.textContent=L(T.typing);const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight},t);
+        later(()=>{cstate.textContent=L(T.online);shown=i+1;draw(shown,false);setItems(shown);
+          room.querySelectorAll(`.it[data-k="${m.k}"]`).forEach(g=>{g.classList.add('sel');setTimeout(()=>g.classList.remove('sel'),1300)})},t+1100);
+        t+=3300;
+      });
+      later(()=>draw(shown,true),t);
+    };
+    relangStudio=()=>{const ty=msgs.querySelector('.typing');draw(shown,fin,false);if(ty)msgs.appendChild(ty);cstate.textContent=L(ty?T.typing:T.online)};
+    document.getElementById('replay').addEventListener('click',run);
+    draw(0,false);
+    const st=document.getElementById('studio');
+    if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();run()}},{threshold:.35});io2.observe(st)}else run();
+  }
+
   const lng=document.getElementById('lng'),orig=new Map(),origA=new Map();
   const WA_ES='Hola Sofía, vi tu portfolio y quería consultarte por un proyecto.';
   const desc=document.querySelector('meta[name=description]'),descES=desc.content,titleES=document.title;
   const applyLang=()=>{
     R.lang=lang;
-    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const pe=n.parentElement;return !pe||pe.closest('script,style,#grid,#panel,#lamptip')?2:1}});
+    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const pe=n.parentElement;return !pe||pe.closest('script,style,#grid,#panel,#lamptip,#msgs,#outl,#bstat,#cstate')?2:1}});
     let n;while(n=w.nextNode()){
       if(!orig.has(n)){const k=n.nodeValue.trim();if(!EN[k])continue;orig.set(n,n.nodeValue)}
       const o=orig.get(n),k=o.trim();n.nodeValue=lang==='en'?o.replace(k,EN[k]):o;
@@ -631,7 +815,7 @@ footer a:hover{text-decoration:underline}
     document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{a.href='https://wa.me/5491136009869?text='+encodeURIComponent(lang==='en'?EN.__wa:WA_ES)});
     lng.querySelectorAll('span').forEach(s=>s.classList.toggle('on',s.dataset.l===lang));
     lng.setAttribute('aria-label',lang==='en'?'Ver en español':'View in English');
-    renderGrid(true);if(cur>=0){const k=panel.scrollTop;render(cur);panel.scrollTop=k}
+    relangStudio();renderGrid(true);if(cur>=0){const k=panel.scrollTop;render(cur);panel.scrollTop=k}
     syncLamp();setMenu(top.classList.contains('open'));
   };
   lng.addEventListener('click',()=>{lang=lang==='en'?'es':'en';try{localStorage.setItem('cuzzi-lang',lang)}catch(e){}applyLang()});
