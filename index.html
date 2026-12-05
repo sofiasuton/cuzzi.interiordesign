@@ -9,15 +9,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cuzzi Interior Design · Sofía Cuzzilla">
 <meta property="og:description" content="Diseño de interiores para locales comerciales, stands y viviendas.">
-<meta property="og:image" content="https://cuzzi-interiordesign.netlify.app/img/og.jpg">
-<meta property="og:url" content="https://cuzzi-interiordesign.netlify.app/">
+<meta property="og:image" content="https://cuzzi-interior-design.netlify.app/img/og.jpg">
+<meta property="og:url" content="https://cuzzi-interior-design.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="artifact-thumbnail" href="img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/home.jpg">
+<link rel="preload" as="image" href="img/home-1200.webp" imagesrcset="img/home-1200.webp 1200w, img/home-2400.webp 2400w" imagesizes="100vw">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* VOICE: estudio de interiorismo editorial, sereno y cálido, como las referencias de Sofi.
@@ -109,7 +109,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 @media(max-width:620px){.hero .where{display:none}.hero p.label::after{display:none}}
 </style>
 <section class="hero" id="inicio">
-  <img src="img/home.jpg" alt="Living con dos sillones en gris topo, mesas ratonas negras, piso de roble claro y muro de listones de madera con biblioteca" fetchpriority="high">
+  <img src="img/home-1200.webp" srcset="img/home-1200.webp 1200w, img/home-2400.webp 2400w" sizes="100vw" alt="Living con dos sillones en gris topo, mesas ratonas negras, piso de roble claro y muro de listones de madera con biblioteca" fetchpriority="high">
   <div class="wrap">
     <div class="copy">
       <p class="label">Sofía Cuzzilla · Diseñadora de interiores</p>
@@ -141,6 +141,10 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 .card:hover .go{transform:translateX(5px)}
 .card .tag{display:block;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);margin-bottom:4px}
 .card:focus-visible{outline:2px solid var(--olive);outline-offset:6px}
+.cta{margin-top:clamp(48px,6vw,80px);padding:clamp(26px,3.5vw,44px) clamp(22px,3.5vw,48px);background:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}
+.cta p{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(28px,3.2vw,42px);line-height:1.1;max-width:20ch}
+.cta-btns{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap}
+.cta .send{text-decoration:none}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.big img{aspect-ratio:16/10}}
 @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.card.big img{aspect-ratio:4/3}}
 </style>
@@ -151,6 +155,10 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
       <span>Tocá un proyecto para ver la ficha completa</span>
     </div>
     <div class="grid" id="grid"></div>
+    <div class="cta rv">
+      <p>¿Tenés un local o un espacio para <em>diseñar?</em></p>
+      <div class="cta-btns"><a class="send" href="#contacto">Hablemos <span aria-hidden="true">⟶</span></a><a class="arrow" href="https://wa.me/5491136009869?text=Hola%20Sof%C3%ADa%2C%20vi%20tu%20portfolio%20y%20quer%C3%ADa%20consultarte%20por%20un%20proyecto." target="_blank" rel="noopener">Por WhatsApp</a></div>
+    </div>
   </div>
 </section>
 
@@ -169,7 +177,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 </style>
 <section class="band about" id="sobre-mi">
   <div class="wrap">
-    <figure class="rv"><img src="img/sofia.jpg" alt="Retrato de Sofía Cuzzilla" loading="lazy" width="960" height="1280"></figure>
+    <figure class="rv"><img src="img/sofia.webp" alt="Retrato de Sofía Cuzzilla" loading="lazy" width="800" height="1067"></figure>
     <div class="rv">
       <p class="label">Sobre mí</p>
       <h2>Cada proyecto refleja a quienes lo <em>habitan.</em></h2>
@@ -270,13 +278,16 @@ footer a:hover{text-decoration:underline}
       <h2>Hablemos de tu <em>espacio.</em></h2>
       <p>Contame sobre tu proyecto y te respondo a la brevedad.</p>
     </div>
-    <form id="form" class="rv" novalidate>
+    <form id="form" class="rv" name="contacto" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="contacto">
+      <p hidden><label>No completar: <input name="bot-field"></label></p>
       <div class="f"><label for="fn">Nombre</label><input id="fn" name="nombre" autocomplete="name" required></div>
+      <div class="f"><label for="fc">Email o teléfono</label><input id="fc" name="email_o_telefono" autocomplete="email" required></div>
       <div class="f"><label for="ft">Tipo de proyecto</label>
         <select id="ft" name="tipo"><option>Local comercial</option><option>Stand</option><option>Gastronomía</option><option>Vivienda</option><option>Otro</option></select></div>
       <div class="f"><label for="fm">Contame sobre tu proyecto</label><textarea id="fm" name="mensaje" required></textarea></div>
       <button class="send" type="submit">Enviar consulta <span aria-hidden="true">⟶</span></button>
-      <p class="note" id="note" aria-live="polite">Se abre tu mail con la consulta lista para enviar a info@cuzzidesign.com.</p>
+      <p class="note" id="note" aria-live="polite">Tu consulta le llega directo a Sofía y te responde a la brevedad.</p>
     </form>
     <div class="side rv">
       <svg class="lockup" viewBox="0 0 152 100" role="img" aria-label="Cuzzi Interior Design">
@@ -297,7 +308,7 @@ footer a:hover{text-decoration:underline}
 <footer><div class="wrap"><span>© 2026 Cuzzi Interior Design · Sofía Cuzzilla</span><nav aria-label="Pie"><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#servicios">Servicios</a><a href="https://www.instagram.com/portfolio.cuzzi/">Instagram</a></nav></div></footer>
 
 <style>
-.wa{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;text-decoration:none}
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 70px);z-index:30;display:flex;align-items:center;gap:10px;text-decoration:none}
 .wa b{font-weight:400;font-size:14px;background:var(--bg);color:var(--ink);padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.15);opacity:0;transform:translateX(8px);transition:opacity .3s,transform .3s;white-space:nowrap}
 .wa:hover b,.wa:focus-visible b{opacity:1;transform:none}
 .wa span{width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .3s}
@@ -372,7 +383,7 @@ footer a:hover{text-decoration:underline}
      pics:[['img/tostado-cafe','Terraza']]}
   ];
   const big={'img/techiq-fundas':1280,'img/techiq-mostrador':1280,'img/techiq-tablets':960,'img/techiq-espejo':960};
-  const src=(b,sizes)=>{const w=big[b]||1920,s=(b.includes('tablets')||b.includes('espejo'))?600:900;return `src="${b}-sm.jpg" srcset="${b}-sm.jpg ${s}w, ${b}.jpg ${w}w" sizes="${sizes}"`};
+  const src=(b,sizes)=>`src="${b}-800.webp" srcset="${b}-800.webp 800w, ${b}-1600.webp ${big[b]||1600}w" sizes="${sizes}"`;
 
   const grid=document.getElementById('grid'),sheet=document.getElementById('sheet'),panel=document.getElementById('panel');
   grid.innerHTML=P.map((p,i)=>`<button class="card rv${i===0?' big':''}" type="button" data-i="${i}" aria-label="Ver ficha de ${p.title}">
@@ -386,7 +397,7 @@ footer a:hover{text-decoration:underline}
       <button type="button" data-go="-1" aria-label="Proyecto anterior">←</button><button type="button" data-go="1" aria-label="Proyecto siguiente">→</button><button type="button" id="shx" aria-label="Cerrar ficha">×</button></div></div>
       <p class="label">${p.tag}</p><h2 id="sh-t">${p.title}</h2><p class="where">${p.where}</p>
       <div class="txt"><div>${p.text.map(t=>`<p>${t}</p>`).join('')}</div><ul>${p.list.map(([k,v])=>`<li><b>${k}</b>${v}</li>`).join('')}</ul></div>
-      <div class="pics">${p.pics.map(([s,c],k)=>`<figure><img ${src(s,k===0?'(max-width:1000px) 92vw, 890px':'(max-width:700px) 92vw, 440px')} alt="${c}" data-zoom data-full="${s}.jpg" tabindex="0" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>
+      <div class="pics">${p.pics.map(([s,c],k)=>`<figure><img ${src(s,k===0?'(max-width:1000px) 92vw, 890px':'(max-width:700px) 92vw, 440px')} alt="${c}" data-zoom data-full="${s}-1600.webp" tabindex="0" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>
       <div class="pnext"><button class="arrow" type="button" data-go="1">Siguiente proyecto: ${n.title}</button></div>`;
     panel.scrollTop=0;
   };
@@ -429,11 +440,14 @@ footer a:hover{text-decoration:underline}
   const form=document.getElementById('form'),note=document.getElementById('note');
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    const n=form.nombre.value.trim(),m=form.mensaje.value.trim(),t=form.tipo.value;
-    if(!n||!m){note.textContent='Completá tu nombre y contame un poco sobre el proyecto.';(n?form.mensaje:form.nombre).focus();return}
-    const body=`Hola Sofía, soy ${n}.\n\nTipo de proyecto: ${t}\n\n${m}`;
-    location.href=`mailto:info@cuzzidesign.com?subject=${encodeURIComponent('Consulta: '+t)}&body=${encodeURIComponent(body)}`;
-    note.textContent='Listo: se abrió tu mail con la consulta. Si no se abrió, escribí a info@cuzzidesign.com.';
+    const n=form.nombre.value.trim(),c=form.email_o_telefono.value.trim(),m=form.mensaje.value.trim();
+    const miss=!n?form.nombre:!c?form.email_o_telefono:!m?form.mensaje:null;
+    if(miss){note.textContent='Completá tu nombre, un email o teléfono, y contame un poco sobre el proyecto.';miss.focus();return}
+    const btn=form.querySelector('.send');btn.disabled=true;note.textContent='Enviando…';
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+      .then(r=>{if(!r.ok)throw new Error(r.status);form.reset();note.textContent='¡Gracias! Tu consulta llegó. Sofía te va a responder a la brevedad.';})
+      .catch(()=>{note.textContent='No se pudo enviar. Escribí a info@cuzzidesign.com o por WhatsApp al 11 3600-9869.'})
+      .finally(()=>{btn.disabled=false});
   });
 
   const top=document.getElementById('top'),links=[...document.querySelectorAll('#nav a')],menu=document.getElementById('menu');
