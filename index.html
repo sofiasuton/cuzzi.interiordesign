@@ -166,6 +166,8 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 .card .ph{overflow:hidden;background:var(--paper);position:relative}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .card.big img{aspect-ratio:21/9;object-position:50% 45%}
+.card .ph.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,16px);background:none}
+.card .ph.duo img{aspect-ratio:5/4;object-position:50% 55%}
 .card:hover img{transform:scale(1.04)}
 .card .badge{position:absolute;left:14px;top:14px;background:var(--bg);color:var(--ink);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:7px 11px}
 .card .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:end;padding:16px 2px 0}
@@ -181,7 +183,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 .cta-btns{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap}
 .cta .send{text-decoration:none}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.big img{aspect-ratio:16/10}}
-@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.card.big img{aspect-ratio:4/3}}
+@media(max-width:560px){.card .ph.duo{grid-template-columns:1fr}.card .ph.duo img+img{display:none}.card .ph.duo img{aspect-ratio:4/3}.grid{grid-template-columns:minmax(0,1fr)}.card.big img{aspect-ratio:4/3}}
 </style>
 <section class="band" id="proyectos">
   <div class="wrap">
@@ -595,7 +597,7 @@ footer a:hover{text-decoration:underline}
      text:['Rediseño del hall de entrada de un edificio: revestimiento 3D de ondas, piso de mármol y una lámpara de dos anillos que acompaña el recorrido hasta la escalera.','Un rincón de espera con sillones negros y una obra en blanco y negro le da carácter al pasillo.'],
      list:[['Materiales','Mármol, paneles 3D y luz lineal'],['Contexto',UP+' · Tecnología I, cátedra Mullet']],
      pics:[['img/malabia-1','El hall de noche'],['img/malabia-2','Rincón de espera y escalera'],['img/malabia-3','Vista hacia el acceso']]},
-    {id:'mathienzo',big:1,tag:'Local comercial',title:'Mathienzo',where:'Local comercial sustentable',cover:'img/mathienzo-1',
+    {id:'mathienzo',big:1,duo:'img/mathienzo-4',tag:'Local comercial',title:'Mathienzo',where:'Local comercial sustentable',cover:'img/mathienzo-1',
      alt:'Render del local con muro bordó, exhibidores sobre una fuente y entrepiso vidriado',
      text:['Local comercial con espíritu sustentable: dispensers a granel empotrados en un muro bordó, mostrador de madera y un sector de reciclaje y compost.','Un entrepiso vidriado, cielorrasos de hormigón y una fuente central con exhibidores ordenan el recorrido.'],
      list:[['Paleta','Bordó, verde agua y roble claro'],['Equipamiento','Dispensers a granel, mostrador de listones y mesas altas'],['Contexto',UP+' · Diseño de Interiores III, cátedra Rivera Bigolin']],
@@ -611,7 +613,7 @@ footer a:hover{text-decoration:underline}
   const LP=p=>{if(lang!=='en'||!PEN[p.id])return p;const e=PEN[p.id];return Object.assign({},p,{tag:e.tag,where:e.where,alt:e.alt,text:e.text,list:e.list,badge:p.badge?t(p.badge):'',pics:p.pics.map(([s,c],k)=>[s,e.pics[k]||c])})};
   const grid=document.getElementById('grid'),sheet=document.getElementById('sheet'),panel=document.getElementById('panel');
   const renderGrid=shown=>{grid.innerHTML=P.map(LP).map((p,i)=>`<button class="card rv${shown?' in':''}${p.big?' big':''}" type="button" data-i="${i}" aria-label="${t('Ver ficha de')} ${p.title}">
-    <div class="ph"><img ${src(p.cover,p.big?'(max-width:1240px) 92vw, 1140px':'(max-width:560px) 92vw, (max-width:860px) 46vw, 380px')} alt="${p.alt}" loading="lazy">${p.badge?`<span class="badge">${p.badge}</span>`:''}</div>
+    <div class="ph${p.duo?' duo':''}"><img ${src(p.cover,p.duo?'(max-width:560px) 92vw, (max-width:1240px) 46vw, 570px':p.big?'(max-width:1240px) 92vw, 1140px':'(max-width:560px) 92vw, (max-width:860px) 46vw, 380px')} alt="${p.alt}" loading="lazy">${p.duo?`<img ${src(p.duo,'(max-width:1240px) 46vw, 570px')} alt="" loading="lazy">`:''}${p.badge?`<span class="badge">${p.badge}</span>`:''}</div>
     <div class="cap"><div><span class="tag">${p.tag}</span><h3>${p.title}</h3></div><span class="where">${p.where}</span><span class="go" aria-hidden="true">⟶</span></div></button>`).join('')};
   renderGrid(false);
   let cur=-1,lastCard=null;
