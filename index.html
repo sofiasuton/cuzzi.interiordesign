@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/home-1200.webp" imagesrcset="img/home-1200.webp 1200w, img/home-2400.webp 2400w" imagesizes="100vw">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('cuzzi-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE: estudio de interiorismo editorial, sereno y cálido, como las referencias de Sofi.
    IDEA: revista de arquitectura: portada a sangre con titular encima, fichas de proyecto.
@@ -27,7 +27,7 @@
    LAYOUT: portada, proyectos (destacado + tres), sobre mí, servicios, proceso, contacto con formulario. */
 :root{color-scheme:light dark;
 --bg:light-dark(#f5f2ed,#1b1a18);--paper:light-dark(#ebe6de,#242320);--ink:light-dark(#2b2925,#ece7df);
---soft:light-dark(#736e66,#a7a199);--line:light-dark(#d6d0c6,#3b3934);--olive:light-dark(#5f5e43,#aeac85);--onolive:light-dark(#f5f2ed,#1b1a18)}
+--soft:light-dark(#736e66,#a7a199);--line:light-dark(#d6d0c6,#3b3934);--olive:light-dark(#5f5e43,#aeac85);--deep:light-dark(#46452f,#121210);--onolive:light-dark(#f5f2ed,#1b1a18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -45,6 +45,8 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -63,6 +65,24 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 .top nav{display:flex;gap:clamp(14px,3vw,38px);flex-wrap:wrap}
 .top nav a{text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:10px 0;opacity:.85;border-bottom:1px solid transparent}
 .top nav a:hover,.top nav a.on{opacity:1;border-bottom-color:currentColor}
+.top nav{order:2}.lamp{order:3}.menu{order:4}
+.lamp{position:relative;align-self:flex-start;width:44px;height:80px;margin:-2px 0 -6px clamp(6px,2vw,22px);padding:0;border:0;background:none;color:inherit;cursor:pointer;flex:none}
+.lamp svg{width:44px;height:80px;display:block;overflow:visible}
+.lamp .swing{transform-origin:22px 0;transform-box:view-box}
+.lamp .pull{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.lamp .bulb{fill:var(--bg);stroke:currentColor;stroke-width:1;transition:fill .4s}
+.lamp:hover .pull{transform:translateY(3px)}
+.lamp.tug .pull{transform:translateY(9px)}
+.lamp.tug .swing{animation:sw 1.1s cubic-bezier(.3,.6,.3,1)}
+@keyframes sw{0%{transform:rotate(0)}25%{transform:rotate(7deg)}50%{transform:rotate(-4deg)}75%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+.lamp .tip{position:absolute;top:82px;left:50%;transform:translate(-50%,-4px);white-space:nowrap;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:6px 10px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.lamp:hover .tip,.lamp:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.lamp::after{content:"";position:absolute;left:50%;top:52px;width:240px;height:280px;transform:translateX(-50%);background:radial-gradient(ellipse 50% 60% at 50% 0,rgba(255,206,128,.26),rgba(255,206,128,0) 70%);pointer-events:none;opacity:0;transition:opacity .6s}
+:root[data-theme=dark] .lamp .bulb{fill:#ffd486;stroke:#ffd486;filter:drop-shadow(0 0 6px rgba(255,200,110,.9))}
+:root[data-theme=dark] .lamp::after{opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lamp .bulb{fill:#ffd486;stroke:#ffd486;filter:drop-shadow(0 0 6px rgba(255,200,110,.9))}:root:not([data-theme=light]) .lamp::after{opacity:1}}
+.top.solid .lamp::after{opacity:0!important}
+@media(max-width:900px){.lamp{margin-left:auto;margin-right:4px}.lamp .tip{display:none}}
 .menu{display:none;width:46px;height:46px;border:0;background:none;color:inherit;cursor:pointer;padding:0;place-items:center}
 .menu i{display:block;width:24px;height:1.5px;background:currentColor;position:relative;transition:background .2s}
 .menu i::before,.menu i::after{content:"";position:absolute;left:0;width:24px;height:1.5px;background:currentColor;transition:transform .3s}
@@ -80,6 +100,10 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
       <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="2" width="96" height="96" stroke-width="3"/><path d="M98 22H63a37.5 37.5 0 0 0 0 75h35" stroke-width="9"/><path d="M33 2a34 34 0 0 1 31 20M2 75h23" stroke-width="3"/></svg>
       <span><b>CUZZI</b><small>INTERIOR DESIGN</small></span>
     </a>
+    <button class="lamp" id="lamp" type="button" aria-label="Apagar la luz: pasar a modo oscuro" aria-pressed="false">
+      <svg viewBox="0 0 44 80" aria-hidden="true"><g class="swing"><line x1="22" y1="0" x2="22" y2="30" stroke="currentColor" stroke-width="1.2"/><path d="M9 46 13.5 30h17L35 46Z" fill="currentColor"/><path class="rim" d="M9 46h26" stroke="currentColor" stroke-width="1.2"/><circle class="bulb" cx="22" cy="48.5" r="4.2"/><g class="pull"><line x1="30" y1="46" x2="30" y2="62" stroke="currentColor" stroke-width="1"/><circle cx="30" cy="64" r="2.2" fill="currentColor"/></g></g></svg>
+      <span class="tip" id="lamptip">Apagá la luz</span>
+    </button>
     <button class="menu" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><i></i></button>
     <nav aria-label="Secciones" id="nav">
       <a href="#inicio">Inicio</a>
@@ -94,6 +118,8 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 <style>
 .hero{position:relative;min-height:min(94vh,900px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2;animation:slow 16s ease-out both}
+:root[data-theme=dark] .hero>img{filter:brightness(.78)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero>img{filter:brightness(.78)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(24,21,17,.64) 0%,rgba(24,21,17,.34) 42%,rgba(24,21,17,0) 70%),linear-gradient(0deg,rgba(24,21,17,.55) 0%,rgba(24,21,17,0) 45%),linear-gradient(180deg,rgba(24,21,17,.45) 0%,rgba(24,21,17,0) 22%)}
 @keyframes slow{from{transform:scale(1.07)}}
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
@@ -242,6 +268,76 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-hei
 </section>
 
 <style>
+.ig{background:var(--deep);color:#f2ede4;overflow:hidden}
+.ig .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ig .label{color:#d9d3b4}
+.ig h2{font-size:clamp(36px,4.4vw,56px);margin-bottom:20px}
+.ig h2 em{color:#e9e2c9}
+.ig p.sub{margin:0 0 30px;max-width:42ch;color:rgba(242,237,228,.82)}
+.ig .arrow{color:#f2ede4}
+.stage{position:relative;display:grid;place-items:center;min-height:620px}
+.float{position:absolute;width:clamp(120px,14vw,170px);aspect-ratio:4/5;object-fit:cover;box-shadow:0 24px 50px -18px rgba(0,0,0,.55);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.float.f1{left:2%;top:10%;transform:rotate(-8deg)}
+.float.f2{right:2%;bottom:8%;transform:rotate(7deg)}
+.stage:hover .f1{transform:rotate(-11deg) translate(-10px,-6px)}
+.stage:hover .f2{transform:rotate(10deg) translate(10px,6px)}
+.phone{position:relative;z-index:1;width:min(300px,78vw);aspect-ratio:9/19;background:#111;border-radius:44px;padding:11px;box-shadow:0 0 0 1.5px #3a3a3a inset,0 40px 80px -30px rgba(0,0,0,.7);text-decoration:none;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.phone:hover{transform:translateY(-6px)}
+.screen{height:100%;border-radius:34px;overflow:hidden;background:#fff;color:#111;font:400 11px/1.35 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+.notch{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#111;border-radius:14px;z-index:2}
+.sbar{display:flex;justify-content:space-between;padding:13px 22px 0;font-weight:600;font-size:11.5px}
+.ighead{display:flex;align-items:center;gap:4px;padding:16px 14px 8px;font-weight:700;font-size:14px}
+.ighead svg{width:10px;height:10px}
+.prof{display:flex;align-items:center;gap:16px;padding:4px 14px 8px}
+.av{width:62px;height:62px;border-radius:50%;background:#f5f2ed;display:grid;place-items:center;flex:none;box-shadow:0 0 0 1px #e5e5e5}
+.av svg{width:34px;height:34px;color:#6d625e}
+.stat b{display:block;font-size:14px}
+.bio{padding:0 14px 10px}
+.bio b{font-size:12px}
+.bio span{display:block;color:#737373}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 14px 12px}
+.btnrow i{font-style:normal;text-align:center;font-weight:600;padding:6px 0;border-radius:8px;background:#efefef}
+.btnrow i:first-child{background:#0095f6;color:#fff}
+.tabs{display:flex;justify-content:space-around;border-top:1px solid #eee;padding:8px 0 6px}
+.tabs span{width:16px;height:16px;border:1.5px solid #111;border-radius:2px;opacity:.35}
+.tabs span:first-child{opacity:1;background:linear-gradient(#111 0 0) 33% 0/1.5px 100% no-repeat,linear-gradient(#111 0 0) 66% 0/1.5px 100% no-repeat,linear-gradient(#111 0 0) 0 33%/100% 1.5px no-repeat,linear-gradient(#111 0 0) 0 66%/100% 1.5px no-repeat}
+.feed{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;flex:1;min-height:0;overflow:hidden}
+.feed li{aspect-ratio:4/5;overflow:hidden;background:#eee}
+.feed img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.ig .wrap{grid-template-columns:minmax(0,1fr)}.stage{min-height:560px}}
+@media(max-width:520px){.float{display:none}.stage{min-height:0;padding:10px 0}}
+</style>
+<section class="band ig" id="instagram">
+  <div class="wrap">
+    <div class="rv">
+      <p class="label">Instagram</p>
+      <h2>El proceso, posteo a <em>posteo.</em></h2>
+      <p class="sub">En @portfolio.cuzzi comparto renders, moodboards, planos y el detrás de cada proyecto.</p>
+      <a class="arrow" href="https://www.instagram.com/portfolio.cuzzi/" target="_blank" rel="noopener">Seguir en Instagram</a>
+    </div>
+    <div class="stage rv">
+      <img class="float f1" src="img/ig-2.webp" alt="" loading="lazy">
+      <img class="float f2" src="img/ig-6.webp" alt="" loading="lazy">
+      <a class="phone" href="https://www.instagram.com/portfolio.cuzzi/" target="_blank" rel="noopener" aria-label="Ver el perfil @portfolio.cuzzi en Instagram">
+        <span class="notch"></span>
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="ighead">portfolio.cuzzi <svg viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#111" stroke-width="1.6"/></svg></div>
+          <div class="prof">
+            <span class="av"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor"><rect x="4" y="4" width="92" height="92" stroke-width="3"/><path d="M96 24H63a36 36 0 0 0 0 72h33" stroke-width="9"/><path d="M34 4a31 31 0 0 1 29 20M4 74h22" stroke-width="3"/></svg></span>
+            <div class="stat"><b>18</b>publicaciones</div>
+          </div>
+          <div class="bio"><b>Sofia Cuzzilla</b><span>Cuzzi Interior Design</span></div>
+          <div class="btnrow"><i>Seguir</i><i>Mensaje</i></div>
+          <div class="tabs"><span></span><span></span><span></span></div>
+          <ul class="feed"><li><img src="img/ig-1.webp" alt="" loading="lazy" width="480" height="600"></li><li><img src="img/ig-2.webp" alt="" loading="lazy" width="480" height="600"></li><li><img src="img/ig-3.webp" alt="" loading="lazy" width="480" height="600"></li><li><img src="img/ig-4.webp" alt="" loading="lazy" width="480" height="600"></li><li><img src="img/ig-5.webp" alt="" loading="lazy" width="480" height="600"></li><li><img src="img/ig-6.webp" alt="" loading="lazy" width="480" height="600"></li><li><img src="img/ig-7.webp" alt="" loading="lazy" width="480" height="600"></li><li><img src="img/ig-8.webp" alt="" loading="lazy" width="480" height="600"></li><li><img src="img/ig-9.webp" alt="" loading="lazy" width="480" height="600"></li></ul>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
 .contact{background:var(--paper);border-top:1px solid var(--line)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(28px,4.5vw,64px);align-items:start}
 .contact h2{font-size:clamp(38px,4.6vw,58px)}
@@ -360,42 +456,68 @@ footer a:hover{text-decoration:underline}
 
 <script>
 {
+  const UP='Proyecto académico · Universidad de Palermo';
   const P=[
-    {id:'techiq',tag:'Retail · Obra realizada',title:'TechIQ',where:'Local de accesorios para celulares',cover:'img/techiq-fundas',w:1280,
+    {id:'techiq',big:1,badge:'Obra realizada',tag:'Retail',title:'TechIQ',where:'Local de accesorios para celulares',cover:'img/techiq-fundas',
      alt:'Muro de exhibidores de roble con fondo grafito e iluminación LED en el local TechIQ',
      text:['Diseño integral de un local de accesorios para celulares, tablets, relojes y auriculares. Cada detalle está pensado para que el producto sea el protagonista.','Equipamiento a medida, iluminación integrada y una circulación clara entre exhibidores y mostradores.'],
      list:[['Mobiliario','Exhibidores y muebles a medida en enchapado roble claro'],['Iluminación','Nichos con fondo gris grafito y LED lineal en los laterales'],['Mostradores','Vitrinas con tapa de vidrio y cajonera de guardado'],['Exhibición','Panelería ranurada con señalética por categoría y listones verticales'],['Comunidad','Espejo orgánico “Subí tu foto” para las redes de la marca']],
      pics:[['img/techiq-fundas','Muro de fundas y mostrador vitrina'],['img/techiq-mostrador','Mostrador y revestimiento de listones'],['img/techiq-tablets','Rincón tablets'],['img/techiq-espejo','Panelería y espejo “Subí tu foto”']]},
-    {id:'stand-barbie',tag:'Stand comercial',title:'Stand Barbie',where:'Centro Costa Salguero, CABA',cover:'img/stand-barbie',w:1920,
+    {id:'stand-barbie',tag:'Stand comercial',title:'Stand Barbie',where:'Centro Costa Salguero, CABA',cover:'img/stand-barbie',
      alt:'Render del stand comercial rosa con dos pabellones, auto y espejo de agua',
      text:['Stand de exhibición para la marca Barbie en el Centro Costa Salguero, inspirado en la temática de la película.','El diseño parte del isotipo de la marca.'],
-     list:[['Estructura','Durlock y acrílico en tonos rosados'],['Mobiliario','Colección Pedestal de Eero Saarinen y piezas personalizadas'],['Entrega','Visualización 3D']],
-     pics:[['img/stand-barbie','Vista general del stand']]},
-    {id:'casa-de-campo',tag:'Vivienda',title:'Casa de campo',where:'Salto Grande, Concordia',cover:'img/casa-de-campo',w:1920,
+     list:[['Estructura','Durlock y acrílico en tonos rosados'],['Mobiliario','Colección Pedestal de Eero Saarinen y piezas personalizadas'],['Entrega','Visualización 3D'],['Contexto',UP+' · Diseño de Interiores V, cátedra Cervantes']],
+     pics:[['img/stand-barbie','Vista general del stand'],['img/barbie-1','Pabellón Barbieland con sendero iluminado'],['img/barbie-2','Interior del pabellón rosa'],['img/barbie-3','Vista del conjunto'],['img/barbie-4','Pabellón con el auto rosa']]},
+    {id:'tostado-cafe-club',tag:'Gastronomía',title:'Tostado Café Club',where:'Restaurante',cover:'img/tostado-cafe',
+     alt:'Render de la terraza del café con deck de madera y sillas de fibra natural',
+     text:['Diseño para un restaurante de la marca Tostado Café Club basado en el concepto de continuidad: texturas y formas orgánicas que respetan la paleta característica del local.','Las texturas monocromáticas aportan sutileza y sofisticación.'],
+     list:[['Concepto','Continuidad, formas orgánicas'],['Entrega','Visualización 3D'],['Contexto',UP+' · Diseño de Interiores II, cátedra Churruarin']],
+     pics:[['img/tostado-cafe','Terraza'],['img/tostado-2','Salón con doble altura y vista a la ciudad'],['img/tostado-3','Sector lounge con jardín vertical']]},
+    {id:'casa-de-campo',tag:'Vivienda',title:'Casa de campo',where:'Salto Grande, Concordia',cover:'img/casa-de-campo',
      alt:'Render del living de la casa de campo con sillón gris modular y comedor de madera',
      text:['Una casa en Concordia, Salto Grande: un lugar donde crecer, con el equilibrio justo entre la vida moderna y la sensación de despertar en medio de un paraíso.','Los materiales nobles aportan calidez y generan un espacio acogedor.'],
      list:[['Ubicación','Concordia, Entre Ríos'],['Entrega','Visualización 3D']],
      pics:[['img/casa-de-campo','Living y comedor']]},
-    {id:'tostado-cafe-club',tag:'Gastronomía',title:'Tostado Café Club',where:'Local gastronómico',cover:'img/tostado-cafe',w:1920,
-     alt:'Render de la terraza del café con deck de madera y sillas de fibra natural',
-     text:['Diseño para un restaurante de la marca Tostado Café Club basado en el concepto de continuidad: texturas y formas orgánicas que respetan la paleta característica del local.','Las texturas monocromáticas aportan sutileza y sofisticación.'],
-     list:[['Concepto','Continuidad, formas orgánicas'],['Entrega','Visualización 3D']],
-     pics:[['img/tostado-cafe','Terraza']]}
+    {id:'lazo-ancestral',big:1,tag:'Paisajismo',title:'Lazo Ancestral',where:'Jardín, galería y pileta',cover:'img/lazo-pileta',
+     alt:'Render nocturno de la pileta con muros de ladrillo y apliques de luz',
+     text:['Proyecto de paisajismo para el jardín de una casa: pileta, galería y una pérgola cubierta de enredaderas, pensado para vivirse de día y de noche.','Ladrillo, piedra, granito y madera se combinan con un verde suave que une la casa con el jardín.'],
+     list:[['Materiales','Baldosas de cemento, piedra, granito, ladrillo y madera'],['Detalles','Herrajes dorados y pintura verde'],['Iluminación','Apliques en los muros y luz en canteros'],['Documentación','Plano primavera / verano, esc. 1:50'],['Contexto',UP+' · Taller Integral II, cátedra Cowper']],
+     pics:[['img/lazo-pileta','La pileta de noche'],['img/lazo-casa','La casa y el jardín de día'],['img/lazo-pergola','Pérgola con enredaderas'],['img/lazo-moodboard','Moodboard de materiales'],['img/lazo-plano','Plano primavera / verano, esc. 1:50']]},
+    {id:'loft-permanenza',tag:'Vivienda',title:'Loft Permanenza',where:'Loft urbano',cover:'img/loft-1',
+     alt:'Render del living del loft con sillón blanco, almohadones azules y ventanal a la ciudad',
+     text:['Loft con vista a la ciudad: living, cocina con isla y comedor integrados, y un dormitorio separado por un cerramiento de vidrio con perfilería negra.','Ladrillo blanco, piso de madera y acentos en negro y azul arman un interior luminoso y sereno.'],
+     list:[['Cocina','Isla en mármol negro con banquetas altas'],['Dormitorio','Cerramiento vidriado con perfilería negra'],['Contexto',UP+' · Diseño de Interiores II, cátedra Cowper']],
+     pics:[['img/loft-1','Living con vista a la ciudad'],['img/loft-2','Cocina con isla de mármol negro'],['img/loft-3','Comedor'],['img/loft-4','Dormitorio detrás del cerramiento de vidrio']]},
+    {id:'circular-connection',tag:'Mobiliario',title:'Circular Connection',where:'Equipamiento para nivel inicial',cover:'img/circular-1',
+     alt:'Render de chicos de jardín sentados sobre el mobiliario circular de madera con almohadones de colores',
+     text:['Mobiliario pensado para chicos de jardín, para que puedan interactuar con sus compañeros, hacer distintas actividades, guardar sus pertenencias y reflexionar individualmente.','Está formado por módulos que al encastrarse arman un círculo y, separados, siguen funcionando de forma individual.'],
+     list:[['Usuarios','Chicos de 4 a 5 años, nivel inicial'],['Medidas','Círculo de Ø 2,34 m · módulo de 0,90 × 0,48 m · altura 34 cm'],['Contexto',UP+' · Taller de Interiores V, cátedra Bello']],
+     pics:[['img/circular-1','El círculo completo en uso'],['img/circular-2','Módulos separados'],['img/circular-3','El aula'],['img/circular-4','Rincón de la docente'],['img/circular-concepto','Concepto, planta y vistas']]},
+    {id:'hall-malabia',tag:'Hall de edificio',title:'Malabia 492',where:'Hall de entrada',cover:'img/malabia-1',
+     alt:'Render nocturno del hall con revestimiento de ondas, lámpara de dos anillos y sillones negros',
+     text:['Rediseño del hall de entrada de un edificio: revestimiento 3D de ondas, piso de mármol y una lámpara de dos anillos que acompaña el recorrido hasta la escalera.','Un rincón de espera con sillones negros y una obra en blanco y negro le da carácter al pasillo.'],
+     list:[['Materiales','Mármol, paneles 3D y luz lineal'],['Contexto',UP+' · Tecnología I, cátedra Mullet']],
+     pics:[['img/malabia-1','El hall de noche'],['img/malabia-2','Rincón de espera y escalera'],['img/malabia-3','Vista hacia el acceso']]},
+    {id:'mathienzo',big:1,tag:'Local comercial',title:'Mathienzo',where:'Local comercial sustentable',cover:'img/mathienzo-1',
+     alt:'Render del local con muro bordó, exhibidores sobre una fuente y entrepiso vidriado',
+     text:['Local comercial con espíritu sustentable: dispensers a granel empotrados en un muro bordó, mostrador de madera y un sector de reciclaje y compost.','Un entrepiso vidriado, cielorrasos de hormigón y una fuente central con exhibidores ordenan el recorrido.'],
+     list:[['Paleta','Bordó, verde agua y roble claro'],['Equipamiento','Dispensers a granel, mostrador de listones y mesas altas'],['Contexto',UP+' · Diseño de Interiores III, cátedra Rivera Bigolin']],
+     pics:[['img/mathienzo-1','Salón principal'],['img/mathienzo-2','Muro de dispensers a granel'],['img/mathienzo-3','Sector de mesas altas'],['img/mathienzo-4','Reciclaje y compost']]}
   ];
-  const big={'img/techiq-fundas':1280,'img/techiq-mostrador':1280,'img/techiq-tablets':960,'img/techiq-espejo':960};
-  const src=(b,sizes)=>`src="${b}-800.webp" srcset="${b}-800.webp 800w, ${b}-1600.webp ${big[b]||1600}w" sizes="${sizes}"`;
+  const W={'img/techiq-fundas':1280,'img/techiq-mostrador':1280,'img/techiq-tablets':960,'img/techiq-espejo':960,'img/lazo-pergola':1440,'img/lazo-moodboard':1500,'img/barbie-1':1440,'img/barbie-2':980,'img/barbie-3':1440,'img/barbie-4':980,'img/circular-1':1440,'img/circular-2':1080,'img/circular-3':1080,'img/circular-4':1080,'img/circular-concepto':1080,'img/mathienzo-1':1080,'img/mathienzo-2':1080,'img/mathienzo-3':1080,'img/mathienzo-4':1080,'img/loft-1':980,'img/loft-2':980,'img/loft-3':980,'img/loft-4':980,'img/malabia-1':1080,'img/malabia-2':1080,'img/malabia-3':1080,'img/tostado-2':1080,'img/tostado-3':1080};
+  const src=(b,sizes)=>`src="${b}-800.webp" srcset="${b}-800.webp 800w, ${b}-1600.webp ${W[b]||1600}w" sizes="${sizes}"`;
 
   const grid=document.getElementById('grid'),sheet=document.getElementById('sheet'),panel=document.getElementById('panel');
-  grid.innerHTML=P.map((p,i)=>`<button class="card rv${i===0?' big':''}" type="button" data-i="${i}" aria-label="Ver ficha de ${p.title}">
-    <div class="ph"><img ${src(p.cover,i===0?'(max-width:1240px) 92vw, 1140px':'(max-width:560px) 92vw, (max-width:860px) 46vw, 380px')} alt="${p.alt}" loading="lazy">${i===0?'<span class="badge">Obra realizada</span>':''}</div>
-    <div class="cap"><div><span class="tag">${p.tag.replace(' · Obra realizada','')}</span><h3>${p.title}</h3></div><span class="where">${p.where}</span><span class="go" aria-hidden="true">⟶</span></div></button>`).join('');
+  grid.innerHTML=P.map((p,i)=>`<button class="card rv${p.big?' big':''}" type="button" data-i="${i}" aria-label="Ver ficha de ${p.title}">
+    <div class="ph"><img ${src(p.cover,p.big?'(max-width:1240px) 92vw, 1140px':'(max-width:560px) 92vw, (max-width:860px) 46vw, 380px')} alt="${p.alt}" loading="lazy">${p.badge?`<span class="badge">${p.badge}</span>`:''}</div>
+    <div class="cap"><div><span class="tag">${p.tag}</span><h3>${p.title}</h3></div><span class="where">${p.where}</span><span class="go" aria-hidden="true">⟶</span></div></button>`).join('');
 
   let cur=-1,lastCard=null;
   const render=i=>{
     const p=P[i],n=P[(i+1)%P.length];
     panel.innerHTML=`<div class="ptop"><span class="count">${String(i+1).padStart(2,'0')} / ${String(P.length).padStart(2,'0')}</span><div class="btns">
       <button type="button" data-go="-1" aria-label="Proyecto anterior">←</button><button type="button" data-go="1" aria-label="Proyecto siguiente">→</button><button type="button" id="shx" aria-label="Cerrar ficha">×</button></div></div>
-      <p class="label">${p.tag}</p><h2 id="sh-t">${p.title}</h2><p class="where">${p.where}</p>
+      <p class="label">${p.tag}${p.badge?' · '+p.badge:''}</p><h2 id="sh-t">${p.title}</h2><p class="where">${p.where}</p>
       <div class="txt"><div>${p.text.map(t=>`<p>${t}</p>`).join('')}</div><ul>${p.list.map(([k,v])=>`<li><b>${k}</b>${v}</li>`).join('')}</ul></div>
       <div class="pics">${p.pics.map(([s,c],k)=>`<figure><img ${src(s,k===0?'(max-width:1000px) 92vw, 890px':'(max-width:700px) 92vw, 440px')} alt="${c}" data-zoom data-full="${s}-1600.webp" tabindex="0" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>
       <div class="pnext"><button class="arrow" type="button" data-go="1">Siguiente proyecto: ${n.title}</button></div>`;
@@ -450,6 +572,25 @@ footer a:hover{text-decoration:underline}
       .finally(()=>{btn.disabled=false});
   });
 
+
+  const lamp=document.getElementById('lamp'),tip=document.getElementById('lamptip'),R=document.documentElement;
+  const isDark=()=>R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  const syncLamp=()=>{const d=isDark();lamp.setAttribute('aria-pressed',d);lamp.setAttribute('aria-label',d?'Prender la luz: pasar a modo claro':'Apagar la luz: pasar a modo oscuro');tip.textContent=d?'Prendé la luz':'Apagá la luz';document.querySelector('meta[name=theme-color]').content=d?'#1b1a18':'#f5f2ed'};
+  syncLamp();
+  lamp.addEventListener('click',()=>{
+    lamp.classList.remove('tug');void lamp.offsetWidth;lamp.classList.add('tug');
+    const next=isDark()?'light':'dark';
+    const apply=()=>{R.dataset.theme=next;try{localStorage.setItem('cuzzi-theme',next)}catch(e){};syncLamp()};
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!document.startViewTransition||reduce){setTimeout(apply,reduce?0:180);return}
+    const b=lamp.querySelector('.bulb').getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+    const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    setTimeout(()=>{
+      const t=document.startViewTransition(apply);
+      t.ready.then(()=>R.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:900,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+    },180);
+  });
+  lamp.addEventListener('animationend',()=>lamp.classList.remove('tug'));
   const top=document.getElementById('top'),links=[...document.querySelectorAll('#nav a')],menu=document.getElementById('menu');
   const setMenu=o=>{top.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')};
   menu.addEventListener('click',()=>setMenu(!top.classList.contains('open')));
